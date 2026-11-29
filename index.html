@@ -1,67 +1,56 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HackAcademy — Deviens pentester, de zéro à pro</title>
+<title>InvestAcademy — Apprends à investir en bourse et en crypto</title>
 <style>
   :root{
-    --bg:#0a0e14; --bg2:#0f1520; --card:#141c29; --line:#223047;
-    --txt:#d7e2f0; --dim:#8ba0bd; --green:#3dffa0; --cyan:#4fd8ff;
-    --amber:#ffc857; --red:#ff5c6c; --purple:#b07cff;
+    --bg:#0c1116; --bg2:#111a22; --card:#15202b; --line:#24384a;
+    --txt:#e2ecf5; --dim:#8ba3b8; --green:#38d980; --gold:#f2c14e;
+    --cyan:#4fc3f7; --red:#ff6b6b;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55;min-height:100vh}
   .mono{font-family:'Cascadia Code','Fira Code',Consolas,monospace}
-  /* fond matrice discret */
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
-    background-image:repeating-linear-gradient(0deg,transparent 0 2px,#3dffa0 2px 3px)}
-  header{position:sticky;top:0;z-index:10;background:rgba(10,14,20,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.6rem 1rem}
+  header{position:sticky;top:0;z-index:10;background:rgba(12,17,22,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.6rem 1rem}
   .topbar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;max-width:1100px;margin:auto}
   .logo{font-weight:800;font-size:1.15rem;letter-spacing:.5px}
   .logo b{color:var(--green)}
   .logo small{color:var(--dim);font-weight:400;font-size:.7rem;display:block;letter-spacing:2px}
   .xpwrap{flex:1;min-width:180px}
   .xpbar{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-  .xpbar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));width:0%;transition:width .5s}
+  .xpbar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .5s}
   .xptxt{font-size:.7rem;color:var(--dim);margin-top:2px}
   nav{display:flex;gap:.4rem;flex-wrap:wrap;max-width:1100px;margin:.6rem auto 0}
   nav button{background:var(--bg2);border:1px solid var(--line);color:var(--dim);padding:.45rem .8rem;border-radius:8px;cursor:pointer;font-size:.85rem;transition:.2s}
   nav button:hover{color:var(--txt);border-color:var(--green)}
-  nav button.active{background:#123024;color:var(--green);border-color:var(--green)}
-  main{max-width:1100px;margin:auto;padding:1.2rem;position:relative;z-index:1}
+  nav button.active{background:#15301f;color:var(--green);border-color:var(--green)}
+  main{max-width:1100px;margin:auto;padding:1.2rem}
   section.page{display:none}
   section.page.active{display:block;animation:fade .3s}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
   h1{font-size:1.7rem;margin-bottom:.4rem}
-  h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--cyan)}
+  h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--gold)}
   .sub{color:var(--dim)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem}
   .badge{display:inline-block;font-size:.65rem;padding:.15rem .5rem;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
   .badge.t1{color:var(--green);border-color:var(--green)}
   .badge.t2{color:var(--cyan);border-color:var(--cyan)}
-  .badge.t3{color:var(--amber);border-color:var(--amber)}
+  .badge.t3{color:var(--gold);border-color:var(--gold)}
   .badge.t4{color:var(--red);border-color:var(--red)}
-  .btn{background:#123024;color:var(--green);border:1px solid var(--green);padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s}
-  .btn:hover{background:#1a4530}
+  .btn{background:#15301f;color:var(--green);border:1px solid var(--green);padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s}
+  .btn:hover{background:#1d4529}
   .btn.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
-  .btn[disabled]{opacity:.5;cursor:not-allowed}
-  input[type=text],input[type=password],textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.55rem .7rem;border-radius:8px;font-size:.9rem}
+  .btn.gold{color:var(--gold);border-color:var(--gold);background:#332a12}
+  input[type=number],input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.55rem .7rem;border-radius:8px;font-size:.9rem}
   input:focus{outline:1px solid var(--green)}
-  .legal{border:1px solid var(--amber);background:rgba(255,200,87,.07);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem}
-  .legal b{color:var(--amber)}
-  .term{background:#05080c;border:1px solid var(--line);border-radius:10px;padding:1rem;font-size:.85rem;white-space:pre-wrap;overflow-x:auto}
-  .term .p{color:var(--green)}
-  .flag{border:1px solid var(--green);background:rgba(61,255,160,.08);color:var(--green);border-radius:10px;padding:.7rem 1rem;margin-top:.6rem;display:none}
-  .flag.show{display:block}
-  .err{color:var(--red);font-size:.8rem;margin-top:.4rem;display:none}
-  .done{color:var(--green)}
-  .locked{opacity:.45}
-  .lvl-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-  .progl{height:6px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:.5rem}
-  .progl>div{height:100%;background:var(--cyan)}
+  label{font-size:.8rem;color:var(--dim);display:block;margin:.5rem 0 .15rem}
+  .legal{border:1px solid var(--gold);background:rgba(242,193,78,.07);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem}
+  .legal b{color:var(--gold)}
+  .res{font-size:1.3rem;color:var(--green);font-weight:700;margin-top:.6rem}
+  .res small{font-size:.75rem;color:var(--dim);font-weight:400;display:block}
   details{margin:.4rem 0}
   summary{cursor:pointer;font-weight:600;padding:.4rem 0}
   summary:hover{color:var(--green)}
@@ -69,12 +58,11 @@
   .lesson.done{border-left-color:var(--green)}
   .lesson p{color:var(--dim);font-size:.88rem;margin:.3rem 0}
   .lesson ul{margin:.3rem 0 .5rem 1.2rem;color:var(--txt);font-size:.88rem}
-  .quizq{margin-bottom:1rem}
   .quizq button.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.5rem .8rem;border-radius:8px;margin:.3rem 0;cursor:pointer}
   .quizq button.opt:hover{border-color:var(--cyan)}
   .quizq button.opt.ok{border-color:var(--green);color:var(--green)}
   .quizq button.opt.ko{border-color:var(--red);color:var(--red)}
-  .dt-row{display:grid;grid-template-columns:150px 1fr;gap:.6rem;border-bottom:1px solid var(--line);padding:.55rem 0;font-size:.88rem}
+  .dt-row{display:grid;grid-template-columns:170px 1fr;gap:.6rem;border-bottom:1px solid var(--line);padding:.55rem 0;font-size:.88rem}
   .dt-row b{color:var(--cyan)}
   @media(max-width:640px){.dt-row{grid-template-columns:1fr}}
   .stat{text-align:center;padding:.8rem}
@@ -82,6 +70,12 @@
   .stat span{font-size:.75rem;color:var(--dim)}
   .path{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--dim);margin-top:.5rem;flex-wrap:wrap}
   .step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:.15rem .6rem}
+  .danger{border:1px solid var(--red);background:rgba(255,107,107,.06);border-radius:12px;padding:.8rem 1rem;font-size:.85rem;margin:.8rem 0}
+  .danger b{color:var(--red)}
+  .bar{fill:url(#g)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  td,th{border-bottom:1px solid var(--line);padding:.4rem .3rem;text-align:left}
+  th{color:var(--gold);font-size:.75rem;text-transform:uppercase;letter-spacing:1px}
   footer{text-align:center;color:var(--dim);font-size:.75rem;padding:2rem 1rem;border-top:1px solid var(--line);margin-top:2rem}
 </style>
 </head>
@@ -89,7 +83,7 @@
 
 <header>
   <div class="topbar">
-    <div class="logo">🛡️ HACK<b>ACADEMY</b><small>DÉBUTANT → PRO</small></div>
+    <div class="logo">📈 INVEST<b>ACADEMY</b><small>BOURSE · ETF · CRYPTO</small></div>
     <div class="xpwrap">
       <div class="xpbar"><div id="xpbar"></div></div>
       <div class="xptxt mono" id="xptxt">Niveau 1 · Débutant · 0 XP</div>
@@ -98,447 +92,380 @@
   <nav id="nav">
     <button data-p="accueil" class="active">🏠 Accueil</button>
     <button data-p="parcours">🗺️ Parcours</button>
-    <button data-p="labs">🧪 Labs</button>
+    <button data-p="sims">🧮 Simulateurs</button>
     <button data-p="quiz">🎯 Quiz</button>
     <button data-p="dico">📖 Dictionnaire</button>
-    <button data-p="metier">💼 Métier &amp; Certifs</button>
+    <button data-p="ou">🏦 Où acheter ?</button>
   </nav>
 </header>
 
 <main>
   <section class="page active" id="p-accueil">
-    <div class="legal">⚖️ <b>Cadre légal :</b> tout ce que tu apprends ici s'applique <b>uniquement</b> sur des machines dont tu as l'autorisation (labs, VMs, plateformes comme Root-Me ou TryHackMe). Hacker un système sans autorisation est un délit pénal (art. 323-1 du Code pénal français).</div>
-    <h1>De zéro à pentester 🖥️</h1>
-    <p class="sub">Un parcours complet pour apprendre le piratage éthique : cours, exercices de plus en plus durs, labs simulés, quiz et feuille de route vers les certifications pro.</p>
+    <div class="legal">⚠️ <b>Avertissement :</b> ce site est purement éducatif, ce n'est <b>pas un conseil en investissement</b>. Bourse et crypto sont volatiles : tu peux perdre ton capital. Les performances passées ne préjugent pas des performances futures. Les cryptos ne sont pas couvertes par les garanties bancaires.</div>
+    <h1>Apprends à investir, sérieusement 📈</h1>
+    <p class="sub">Un parcours complet en français pour comprendre la bourse, les ETF et la crypto avant de placer le moindre euro : cours, simulateurs, quiz et sélection des bonnes plateformes.</p>
     <div class="grid" style="margin:1.2rem 0">
-      <div class="card stat"><b id="s-labs">0/10</b><span>Labs résolus</span></div>
       <div class="card stat"><b id="s-lessons">0/15</b><span>Cours terminés</span></div>
       <div class="card stat"><b id="s-quiz">—</b><span>Meilleur score quiz</span></div>
-      <div class="card stat"><b id="s-lvl">1</b><span>Niveau hacker</span></div>
+      <div class="card stat"><b id="s-lvl">1</b><span>Niveau investisseur</span></div>
     </div>
-    <h2>Comment ça marche</h2>
+    <h2>La méthode</h2>
     <div class="path">
-      <span class="step">1. Lis les cours du Parcours</span> →
-      <span class="step">2. Résous les Labs (de + en + durs)</span> →
-      <span class="step">3. Gagne des XP</span> →
-      <span class="step">4. Monte de niveau</span> →
-      <span class="step">5. Vise les certifs pro</span>
+      <span class="step">1. Comprendre (Parcours)</span> →
+      <span class="step">2. Chiffrer (Simulateurs)</span> →
+      <span class="step">3. Vérifier (Quiz)</span> →
+      <span class="step">4. Choisir sa plateforme</span> →
+      <span class="step">5. Investir petit, longtemps</span>
     </div>
     <div style="margin-top:1.2rem">
       <button class="btn" onclick="go('parcours')">Commencer le parcours →</button>
-      <button class="btn ghost" onclick="go('labs')">Ou directement aux labs</button>
+      <button class="btn gold" onclick="go('sims')">Tester les simulateurs</button>
     </div>
-    <div id="reset-zone" style="margin-top:2rem"><button class="btn ghost" id="reset">Réinitialiser ma progression</button></div>
+    <div id="regles" style="margin-top:1.4rem"></div>
+    <div style="margin-top:1.6rem"><button class="btn ghost" id="reset">Réinitialiser ma progression</button></div>
   </section>
 
   <section class="page" id="p-parcours"></section>
-  <section class="page" id="p-labs"></section>
+  <section class="page" id="p-sims"></section>
   <section class="page" id="p-quiz"></section>
   <section class="page" id="p-dico"></section>
-  <section class="page" id="p-metier"></section>
+  <section class="page" id="p-ou"></section>
 </main>
 
-<footer>HackAcademy · site éducatif · les techniques montrées le sont uniquement à des fins défensives et pédagogiques.</footer>
+<footer>InvestAcademy · site éducatif indépendant · aucune pub, aucun lien affilié · investir comporte un risque de perte en capital.</footer>
 
 <script>
 "use strict";
 /* ================= ÉTAT / XP ================= */
-const SKEY='hackacademy-v1';
-let S=JSON.parse(localStorage.getItem(SKEY)||'{}');
-S.xp=S.xp||0; S.labs=S.labs||{}; S.lessons=S.lessons||{}; S.quizBest=S.quizBest||null;
+const SKEY="investacademy-v1";
+let S=JSON.parse(localStorage.getItem(SKEY)||"{}");
+S.xp=S.xp||0; S.lessons=S.lessons||{}; S.quizBest=S.quizBest||null;
 const save=()=>localStorage.setItem(SKEY,JSON.stringify(S));
-const LEVELS=[[0,1,'Débutant'],[150,2,'Script Kiddie'],[350,3,'Apprenti'],[600,4,'Intermédiaire'],[900,5,'Confirmé'],[1250,6,'Expert'],[1700,7,'Pro / Pentester']];
+const LEVELS=[[0,1,"Curieux"],[150,2,"Épargnant"],[350,3,"Investisseur débutant"],[600,4,"Investisseur confirmé"],[900,5,"Patrimonial"]];
 function level(){let l=LEVELS[0];for(const L of LEVELS){if(S.xp>=L[0])l=L;}return l;}
 function nextLevel(){for(const L of LEVELS){if(S.xp<L[0])return L;}return null;}
-function addXP(n){S.xp+=n;save();refreshXP();flash('+'+n+' XP ⚡');}
+function addXP(n){S.xp+=n;save();refreshXP();flash("+"+n+" XP ⚡");}
 function refreshXP(){
-  const [_,num,name]=level(); const nx=nextLevel();
-  const cur=nx? (S.xp-_[0])/(nx[0]-_[0]) :1; // recalcul : base du niveau courant
-  const base=LEVELS.find(L=>L[1]===num)[0];
-  const pct=nx? Math.min(100,(S.xp-base)/(nx[0]-base)*100):100;
-  document.getElementById('xpbar').style.width=pct+'%';
-  document.getElementById('xptxt').textContent=`Niveau ${num} · ${name} · ${S.xp} XP${nx?` (prochain : ${nx[0]} XP)`:''}`;
+  const l=level(),nx=nextLevel();
+  const base=LEVELS.find(L=>L[1]===l[1])[0];
+  const pct=nx?Math.min(100,(S.xp-base)/(nx[0]-base)*100):100;
+  document.getElementById("xpbar").style.width=pct+"%";
+  document.getElementById("xptxt").textContent="Niveau "+l[1]+" · "+l[2]+" · "+S.xp+" XP"+(nx?" (prochain : "+nx[0]+" XP)":"");
 }
 function flash(msg){
-  const d=document.createElement('div');
-  d.textContent=msg;d.className='mono';
-  d.style.cssText='position:fixed;top:14px;right:14px;z-index:99;background:#123024;border:1px solid var(--green);color:var(--green);padding:.5rem .9rem;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:opacity .5s';
+  const d=document.createElement("div");
+  d.textContent=msg;d.className="mono";
+  d.style.cssText="position:fixed;top:14px;right:14px;z-index:99;background:#15301f;border:1px solid var(--green);color:var(--green);padding:.5rem .9rem;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:opacity .5s";
   document.body.appendChild(d);
-  setTimeout(()=>d.style.opacity='0',1400);setTimeout(()=>d.remove(),2000);
+  setTimeout(()=>{d.style.opacity="0";},1400);setTimeout(()=>{d.remove();},2000);
 }
 function go(p){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));
-  document.querySelectorAll('.page').forEach(s=>s.classList.toggle('active',s.id==='p-'+p));
-  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===p));
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id==="p-"+p));
+  window.scrollTo({top:0,behavior:"smooth"});
   render(p);
 }
-document.getElementById('nav').addEventListener('click',e=>{if(e.target.dataset.p)go(e.target.dataset.p);});
+document.getElementById("nav").addEventListener("click",e=>{if(e.target.dataset.p)go(e.target.dataset.p);});
 
 /* ================= PARCOURS ================= */
 const PARCOURS=[
- {tier:1,name:'Niveau 1 — Les fondations',color:'t1',mods:[
-  {id:'legal',t:'1.1 · Le cadre légal et l\'éthique',x:15,body:'Le piratage éthique consiste à tester la sécurité avec une <b>autorisation écrite</b>. Sans autorisation : 3 ans de prison et 45 000 € d\'amende en France (art. 323-1).',
-   pts:['Ce qui est légal : bug bounty, labs, audits contractuels, CTF','Ce qui est illégal : tout test sans accord, même "juste pour voir"','Le pentester pro travaille toujours avec un périmètre signé (scope)']},
-  {id:'linux',t:'1.2 · Linux et le terminal',x:15,body:'90 % des outils de sécurité tournent sous Linux (Kali, Parrot). Tout passe par la ligne de commande.',
-   pts:['Navigation : ls, cd, cat, grep, find, chmod','Réseau : ping, netstat, ip a','Packages : apt install — installe Kali en VM pour t\'entraîner']},
-  {id:'reseau',t:'1.3 · Réseaux : TCP/IP, ports, DNS',x:15,body:'Impossible de hacker sans comprendre comment les machines communiquent.',
-   pts:['Le modèle TCP/IP et les couches (physique → application)','Ports célèbres : 21 FTP, 22 SSH, 80 HTTP, 443 HTTPS, 3389 RDP','DNS = annuaire : un nom de domaine → une IP']},
+ {tier:1,name:"Niveau 1 — Les fondations",color:"t1",mods:[
+  {id:"pourquoi",t:"1.1 · Pourquoi investir ?",x:15,body:"Laisser son argent dormir sur un livret, c'est le perdre lentement : avec une inflation autour de 2-3 % par an, 10 000 € sous le matelas valent environ 7 400 € de pouvoir d'achat dans 10 ans.",
+   pts:["Épargne de précaution d'abord : 3 à 6 mois de dépenses sur un livret accessible","Investir = se faire payer pour accepter de la volatilité","Horizon long (8-10 ans mini pour la bourse) = le meilleur atout"]},
+  {id:"composes",t:"1.2 · Les intérêts composés",x:15,body:"Les gains génèrent des gains : c'est la 8e merveille du monde selon Einstein (soi-disant). 10 000 € à 7 % par an deviennent 76 000 € en 30 ans… sans rien ajouter.",
+   pts:["Règle des 72 : divisé par le taux annuel, ça donne les années pour doubler","À 7 % : doublement tous les ~10 ans","Le temps compte plus que le montant : commencer tôt bat investir gros"]},
+  {id:"budget",t:"1.3 · Budget et capacité d'épargne",x:15,body:"On n'investit jamais l'argent dont on a besoin le mois prochain. La base : 50 % besoins, 30 % loisirs, 20 % épargne.",
+   pts:["Liste tes dépenses fixes avant tout","Automatise un virement le jour de la paie","Jamais d'argent emprunté pour investir (surtout pas en crypto)"]},
  ]},
- {tier:2,name:'Niveau 2 — Web et mots de passe',color:'t2',mods:[
-  {id:'http',t:'2.1 · Le protocole HTTP',x:20,body:'Le web repose sur HTTP : requêtes du client, réponses du serveur. Les attaques web exploitent ce protocole.',
-   pts:['Méthodes : GET, POST, PUT, DELETE, cookies de session','Codes : 200 OK, 301 redirection, 401 non authentifié, 404 introuvable','Outils : la console F12 du navigateur, curl, Burp Suite']},
-  {id:'pass',t:'2.2 · Mots de passe, hash et salage',x:20,body:'Un bon site ne stocke jamais ton mot de passe : il stocke son <b>hash</b> (empreinte à sens unique).',
-   pts:['Hash : MD5 (obsolète), SHA-256, bcrypt, Argon2','Le "sel" (salt) empêche les tables arc-en-ciel','Attaques : dictionnaire, brute force, credential stuffing']},
-  {id:'crypto',t:'2.3 · Cryptographie de base',x:20,body:'Chiffrement symétrique (AES, même clé), asymétrique (RSA, paire publique/privée), TLS sécurise HTTPS.',
-   pts:['Base64 ≠ chiffrement : c\'est juste un encodage réversible','HTTPS = HTTP + TLS, certificats signés par une CA','Ne jamais "inventer" sa propre crypto']},
+ {tier:2,name:"Niveau 2 — Comprendre la bourse",color:"t2",mods:[
+  {id:"actions",t:"2.1 · Actions et dividendes",x:20,body:"Une action = un morceau d'entreprise. Tu gagnes de deux façons : la hausse du cours et les dividendes versés aux actionnaires.",
+   pts:["Le cours reflète le marché, pas forcément la valeur réelle","Dividende : une part des bénéfices redistribuée (rendement souvent 2-5 %)","Indice boursier : panier de grandes valeurs (CAC 40, S&P 500)"]},
+  {id:"etf",t:"2.2 · ETF et fonds indiciels",x:20,body:"Un ETF (tracker) réplique un indice entier : un seul achat te donne une part de 500 entreprises. C'est le produit recommandé à 90 % des débutants.",
+   pts:["Frais très bas : TER souvent entre 0,03 % et 0,5 % par an","Réplication physique = détention réelle des titres","ETF capitalisant (réinvestit) ou distribuant (verse les dividendes)"]},
+  {id:"ordres",t:"2.3 · Passer un ordre, les frais",x:20,body:"Acheter en bourse passe par un courtier. Chaque transaction a un coût qui, répété, ronge ta performance.",
+   pts:["Ordre au marché : exécution immédiate au prix courant","Ordre à cours limité : tu fixes ton prix maximum","Frais : courtage, spread, frais de garde, et surtout les TER à long terme"]},
  ]},
- {tier:3,name:'Niveau 3 — Attaques web',color:'t3',mods:[
-  {id:'sqli',t:'3.1 · Injection SQL (SQLi)',x:30,body:'Si une app colle ta saisie directement dans une requête SQL, tu peux la détourner pour lire la base.',
-   pts:['Payload classique : \' OR \'1\'=\'1 dans un champ de connexion','Défense : requêtes préparées (prepared statements)','Outil légal pour apprendre : DVWA, Root-Me, HackTheBox']},
-  {id:'xss',t:'3.2 · XSS : Cross-Site Scripting',x:30,body:'Injecter du JavaScript dans une page vue par d\'autres utilisateurs (commentaires, profils).',
-   pts:['3 types : réfléchi, stocké, DOM','Payload : &lt;script&gt;alert(1)&lt;/script&gt;','Défense : échapper le HTML (encodeURI…), CSP']},
-  {id:'csrf',t:'3.3 · CSRF et vol de session',x:30,body:'Faire exécuter une action à un utilisateur authentifié sans qu\'il le sache (transfert bancaire, changement d\'email).',
-   pts:['Défense : token anti-CSRF, SameSite sur les cookies','Session hijacking : voler un cookie de session (flag HttpOnly)','Le pentester vérifie toujours ces 3 points sur un formulaire']},
-  {id:'recon',t:'3.4 · Reconnaissance et OSINT',x:30,body:'La première phase de tout audit : rassembler les infos publiques sur la cible.',
-   pts:['Passive : whois, DNS, moteurs de recherche, LinkedIn','Active : scan de ports avec nmap, énumération de répertoires','Footprinting : sous-domaines, emails, fuites de données']},
+ {tier:3,name:"Niveau 3 — Bien gérer son portefeuille",color:"t3",mods:[
+  {id:"diversif",t:"3.1 · Diversification et allocation",x:30,body:"Ne jamais tout miser sur une seule ligne : la diversification est le seul repas gratuit de la finance.",
+   pts:["Allocation simple de départ : 80 % ETF monde / 20 % obligations","Diversifier par zone (Europe, US, émergents) et par classe d'actifs","Rééquilibrer une fois par an"]},
+  {id:"dca",t:"3.2 · Le DCA (investissement programmé)",x:30,body:"Investir une somme fixe chaque mois, quoi qu'il arrive : tu achètes plus quand ça baisse, moins quand ça monte, sans stresser.",
+   pts:["Éloigne la tentation de timer le marché","Automatisable chez la plupart des courtiers","Les études montrent : la régularité bat le timing dans la majorité des cas"]},
+  {id:"psycho",t:"3.3 · Psychologie de l'investisseur",x:30,body:"Le plus grand ennemi de ton portefeuille, c'est toi : panique en baisse, euphorie en hausse.",
+   pts:["Biais de loss aversion : une perte fait deux fois plus mal qu'un gain ne fait plaisir","FOMO : acheter au sommet parce que tout le monde en parle","La meilleure réaction à un crash : ne rien vendre, continuer le DCA"]},
  ]},
- {tier:4,name:'Niveau 4 — Systèmes et post-exploitation',color:'t3',mods:[
-  {id:'privesc',t:'4.1 · Élévation de privilèges',x:40,body:'Passer d\'un compte normal à root/admin en exploitant une mauvaise configuration.',
-   pts:['Linux : SUID mal configurés, sudo -l, cron jobs modifiables','Windows : services avec chemin non cité, AlwaysInstallElevated','Post-exploitation : maintenir l\'accès, pivoter (mais toujours dans le scope !)']},
-  {id:'malware',t:'4.2 · Introduction au malware analysis',x:40,body:'Analyser un programme malveillant sans l\'exécuter : statique d\'abord (strings, hash, entête PE), dynamique dans une VM isolée.',
-   pts:['Sandbox : REMnux, Cuckoo, any.run','Indicateurs de compromission (IoC) : IPs, domaines, hash à surveiller','Vocabulaire : RAT, ransomware, keylogger, botnet']},
-  {id:'forensic',t:'4.3 · Forensics et détection',x:40,body:'L\'envers du décor : comment un défenseur retrouve les traces d\'une intrusion.',
-   pts:['Logs à analyser : auth.log, access.log, événements Windows','Voir le trafic : Wireshark, filtres de base','Métier symétrique : le Blue Team (SOC, analyste cyberdéfense)']},
+ {tier:4,name:"Niveau 4 — Fiscalité française",color:"t3",mods:[
+  {id:"pea",t:"4.1 · Le PEA, le meilleur compte",x:40,body:"Le Plan d'Épargne en Actions : après 5 ans, les gains sont taxés à 17,2 % (prélèvements sociaux) au lieu de 30 %. Plafond de versement : 150 000 €.",
+   pts:["Que des actions et ETF européens (les ETF monde à réplication synthétique sont éligibles)","Retrait avant 5 ans = fermeture (sauf cas particuliers depuis 2019)","Le PEA-PME ajoute 225 000 € de plafond pour les PME"]},
+  {id:"av",t:"4.2 · Assurance-vie et CTO",x:40,body:"Deux autres enveloppes complémentaires : l'assurance-vie pour la souplesse et la transmission, le CTO pour tout ce que le PEA n'accepte pas.",
+   pts:["Assurance-vie : abattement de 4 600 €/an sur les gains après 8 ans, fonds euros capital garanti","CTO : pas de plafond, pas de restriction géographique, flat tax 30 %","Ordre de priorité souvent conseillé : 1) PEA 2) assurance-vie 3) CTO"]},
+  {id:"flat",t:"4.3 · La flat tax et tes impôts",x:40,body:"En France, la plus-values mobilières sont taxées à 30 % (PFU) : 12,8 % d'impôt + 17,2 % de prélèvements sociaux.",
+   pts:["PEA après 5 ans : 17,2 % seulement","Assurance-vie après 8 ans : 7,5 % jusqu'à 4 600 € de retrait annuel","Déclaration : la plupart des courtiers français la font pour toi ( IFU )"]},
  ]},
- {tier:5,name:'Niveau 5 — Niveau pro',color:'t4',mods:[
-  {id:'report',t:'5.1 · Méthodologie et rapport',x:40,body:'Un pentester passe autant de temps à écrire qu\'à hacker : le rapport est le livrable principal.',
-   pts:['Méthodologies : OWASP Top 10, PTES, OSSTMM','Rapport : criticité (CVSS), preuve de concept, remédiation','Reprodutibilité : chaque vulnérabilité doit être prouvée et expliquée']},
-  {id:'certif',t:'5.2 · Préparer les certifications',x:40,body:'Les certifs valident tes compétences aux yeux des recruteurs (voir l\'onglet Métier).',
-   pts:['Débutant : eJPT, CompTIA Security+','Confirmé : OSCP (la plus respectée en pentest)','Se former : TryHackMe, Root-Me, HackTheBox, PortSwigger Academy']},
+ {tier:5,name:"Niveau 5 — La crypto, sans se faire avoir",color:"t4",mods:[
+  {id:"blockchain",t:"5.1 · Blockchain, Bitcoin et stablecoins",x:40,body:"La blockchain est un grand livre comptable public et décentralisé. Bitcoin : offre limitée à 21 millions d'unités, halving tous les 4 ans environ.",
+   pts:["Bitcoin ≠ crypto : la plupart des milliers d'altcoins valent peu","Stablecoins (USDC…) : adossés au dollar, utiles pour sécuriser","Volatilité extrême : des baisses de 70-80 % sont historiquement normales"]},
+  {id:"acheter",t:"5.2 · Acheter et stocker en sécurité",x:40,body:"Règle d'or : pas tes clés, pas tes cryptos. Un exchange peut faire faillite ou bloquer tes fonds (cf. FTX).",
+   pts:["Exchange régulé (enregistré PSAN auprès de l'AMF en France) pour acheter","Wallet froid (Ledger, Trezor) au-delà de quelques centaines d'euros","La seed phrase se note sur papier, jamais en photo ni sur un cloud"]},
+  {id:"arnaques",t:"5.3 · Arnaques : la checklist",x:40,body:"La crypto est le terrain de chasse numéro un des escrocs. Apprends à reconnaître les schémas avant qu'ils ne te coûtent cher.",
+   pts:["Rendement garanti (1 % par jour, staking magique) = arnaque, toujours","Faux support client, fausses plateformes de trading, rug pulls, pyramides","Vérifie toute plateforme sur la liste noire et blanche de l'AMF"]},
  ]},
 ];
 function renderParcours(){
-  let h='<h1>🗺️ Parcours complet</h1><p class="sub">15 cours répartis sur 5 niveaux. Coche un cours quand tu l\'as lu et compris : il rapporte des XP.</p>';
+  let h="<h1>🗺️ Parcours complet</h1><p class=\"sub\">15 cours répartis sur 5 niveaux, de la première épargne à la crypto en sécurité.</p>";
   for(const lvl of PARCOURS){
-    const total=lvl.mods.length, done=lvl.mods.filter(m=>S.lessons[m.id]).length;
-    h+=`<h2>${lvl.name} <span class="badge ${lvl.color}">${done}/${total}</span></h2>`;
+    const done=lvl.mods.filter(m=>S.lessons[m.id]).length;
+    h+="<h2>"+lvl.name+" <span class=\"badge "+lvl.color+"\">"+done+"/"+lvl.mods.length+"</span></h2>";
     for(const m of lvl.mods){
       const d=!!S.lessons[m.id];
-      h+=`<details class="card"><summary>${d?'✅':'⬜'} <span class="${d?'done':''}">${m.t}</span> <span class="badge ${lvl.color}">+${m.x} XP</span></summary>
-      <div class="lesson ${d?'done':''}"><p>${m.body}</p><ul>${m.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
-      <button class="btn" data-lesson="${m.id}" data-x="${m.x}">${d?'✔ Cours terminé':'Marquer comme lu'}</button></div></details>`;
+      h+="<details class=\"card\"><summary>"+(d?"✅":"⬜")+" <span class=\""+(d?"done":"")+"\">"+m.t+"</span> <span class=\"badge "+lvl.color+"\">+"+m.x+" XP</span></summary>"
+      +"<div class=\"lesson "+(d?"done":"")+"\"><p>"+m.body+"</p><ul>"+m.pts.map(p=>"<li>"+p+"</li>").join("")+"</ul>"
+      +"<button class=\"btn\" data-lesson=\""+m.id+"\" data-x=\""+m.x+"\">"+(d?"✔ Cours terminé":"Marquer comme lu")+"</button></div></details>";
     }
   }
-  document.getElementById('p-parcours').innerHTML=h;
+  document.getElementById("p-parcours").innerHTML=h;
 }
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-lesson]');if(!b)return;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-lesson]");if(!b)return;
   const id=b.dataset.lesson,x=+b.dataset.x;
   if(S.lessons[id])return;
   S.lessons[id]=true;addXP(x);renderParcours();
 });
 
-/* ================= LABS ================= */
-const LABS=[
- {id:'b64',tier:1,t:'Lab 1 · Message encodé',x:20,brief:'Un fichier intercepté contient ce texte encodé en Base64. Décode-le : un encodage Base64 n\'est PAS du chiffrement, il se décode avec n\'importe quel outil (base64 -d sous Linux, ou CyberChef).',
-  term:'$ cat intercepte.txt\nY3liZXJhdHRhcXVl',
-  hint:'Colle la chaîne dans un décodeur Base64 en ligne, ou en terminal : echo "Y3liZXJhdHRhcXVl" | base64 -d',
-  ph:'Réponse (le message décodé)',ans:'cyberattaque',accept:a=>a.trim().toLowerCase()==='cyberattaque'},
- {id:'cesar',tier:1,t:'Lab 2 · Le chiffre de César',x:20,brief:'Le plus vieux chiffrement du monde : chaque lettre est décalée dans l\'alphabet. Ce message a été chiffré avec un décalage de 13 (ROT13). Déchiffre-le.',
-  term:'$ cat note.txt\nPNRFNE',
-  hint:'ROT13 : P→C, N→A, R→E, F→S, N→A, E→R',
-  ph:'Réponse (le mot déchiffré)',ans:'caesar',accept:a=>a.trim().toLowerCase()==='caesar'},
- {id:'passrob',tier:1,t:'Lab 3 · Fabrique un mot de passe solide',x:25,brief:'Un mot de passe solide = 12+ caractères, majuscules, minuscules, chiffres, symboles, sans mot du dictionnaire. Propose-en un : le validateur note sa robustesse en direct.',
-  special:'passrob',hint:'Exemple de schéma : 3 mots au hasard collés + chiffres + symbole'},
- {id:'sqli',tier:2,t:'Lab 4 · Injection SQL',x:35,brief:'Cette page de connexion est vulnérable : elle colle ta saisie directement dans la requête SQL <span class="mono">SELECT * FROM users WHERE user=\'$u\' AND pass=\'$p\'</span>. Trouve un payload qui te connecte sans mot de passe.',
-  term:'Requête : SELECT * FROM users\n       WHERE user=\'$u\' AND pass=\'$p\'',
-  hint:'Un \' fermant la chaîne + OR 1=1 rend la condition toujours vraie',
-  ph:'Payload à tester dans le champ utilisateur',special:'sqli'},
- {id:'xss',tier:2,t:'Lab 5 · XSS réfléchi',x:35,brief:'Le moteur de recherche ci-dessous réaffiche ta saisie sans l\'échapper. Injecte du JavaScript qui déclenche une alerte (c\'est le "Hello World" du XSS).',
-  hint:'Essaie <script>alert(1)</script> ou <img src=x onerror=alert(1)>',
-  ph:'Ton payload',special:'xss'},
- {id:'logs',tier:2,t:'Lab 6 · Analyse de logs',x:35,brief:'Voici des extraits du journal d\'authentification d\'un serveur SSH. Une machine tente une attaque par force brute. Trouve son adresse IP.',
-  term:'Nov 28 03:12:01 srv sshd[2041]: Failed password for root from 192.168.1.12 port 51022\nNov 28 03:12:03 srv sshd[2042]: Failed password for admin from 192.168.1.45 port 60110\nNov 28 03:12:04 srv sshd[2043]: Failed password for admin from 192.168.1.45 port 60114\nNov 28 03:12:06 srv sshd[2044]: Accepted password for paul from 10.0.0.7 port 44021\nNov 28 03:12:07 srv sshd[2045]: Failed password for root from 192.168.1.45 port 60119\nNov 28 03:12:09 srv sshd[2046]: Failed password for root from 192.168.1.45 port 60125',
-  hint:'Un seul IP échoue plusieurs fois de suite, sur plusieurs comptes',
-  ph:'Adresse IP de l\'attaquant',ans:'192.168.1.45',accept:a=>a.trim()==='192.168.1.45'},
- {id:'hashid',tier:3,t:'Lab 7 · Identification de hash',x:40,brief:'Tu as récupéré ce hash dans une vieille base de données : <span class="mono">5f4dcc3b5aa765d61d8327deb882cf99</span>. Quel algorithme de hachage a été utilisé ? (Indice : 32 caractères hexadécimaux.)',
-  hint:'32 hexa = MD5. Et ce hash précis est célèbre : c\'est celui de "password".',
-  ph:'Nom de l\'algorithme (md5, sha256…)',accept:a=>['md5'].includes(a.trim().toLowerCase()),ans:'md5'},
- {id:'nmap',tier:3,t:'Lab 8 · Scan de ports avec nmap',x:40,brief:'Tu as l\'autorisation écrite d\'auditer la machine 10.0.0.5. Dans le simulateur ci-dessous, tape la commande nmap qui détecte les services et leurs versions.',
-  special:'nmap',hint:'nmap -sV <cible>'},
- {id:'cve',tier:4,t:'Lab 9 · Reconnaissance de CVE',x:45,brief:'En scannant un serveur autorisé, tu trouves Apache Log4j 2.14.1. Quelle CVE mondialement connue de 2021 (surnommée "Log4Shell") le concerne ? Réponds avec son numéro : CVE-AAAA-NNNNN.',
-  hint:'CVE-2021-44228 : injection JNDI dans Log4j',
-  ph:'Ex : CVE-2021-XXXXX',accept:a=>a.trim().toUpperCase().replace(/\s/g,'')==='CVE-2021-44228',ans:'CVE-2021-44228'},
- {id:'final',tier:4,t:'Lab 10 · Le rapport du pentester',x:50,brief:'Dernière étape : tu as trouvé une injection SQL critique (CVSS 9.8) sur le site du client. Un bon rapport doit contenir 4 éléments. Lesquels ? Réponds en 4 mots-clés séparés par des virgules : la vulnérabilité, sa criticité, la preuve (P.o.C) et… quoi d\'autre ?',
-  hint:'Le client doit savoir COMMENT corriger. Un mot : r………',
-  ph:'Les 4 éléments, séparés par des virgules',accept:a=>/rem(e|é)diation|remedier|corriger|fix/i.test(a),ans:'vulnérabilité, criticité, PoC, remédiation'},
-];
-function renderLabs(){
-  let h='<h1>🧪 Labs pratiques</h1><p class="sub">10 challenges du plus simple au niveau pro. Résous-les dans l\'ordre : les réponses se débloquent avec les cours du Parcours.</p>';
-  for(const lab of LABS){
-    const d=!!S.labs[lab.id];
-    h+=`<div class="card" id="lab-${lab.id}">
-      <div class="lvl-h"><b>${lab.t}</b><span class="badge t${lab.tier}">+${lab.x} XP</span>${d?'<span class="done">✅ Résolu</span>':''}</div>
-      <p style="margin:.5rem 0">${lab.brief}</p>`;
-    if(lab.term)h+=`<div class="term mono">${lab.term}</div>`;
-    if(d){h+=`</div>`;continue;}
-    h+=`<div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap">
-      <input type="text" id="in-${lab.id}" placeholder="${lab.ph||'Réponse'}" ${lab.special?'data-special="'+lab.special+'"':''}>
-      <button class="btn" data-check="${lab.id}">Valider</button>
-      <button class="btn ghost" data-hint="${lab.id}">💡 Indice</button></div>
-      <div class="err mono" id="err-${lab.id}">✗ Ce n\'est pas ça, réessaie. (Un indice peut aider…)</div>
-      <div class="hint mono" id="hint-${lab.id}" style="color:var(--amber);font-size:.8rem;margin-top:.4rem;display:none">${lab.hint||''}</div>
-      <div class="flag mono" id="flag-${lab.id}">🎉 FLAG VALIDÉ ! +${lab.x} XP${lab.ans?` · Réponse : ${lab.ans}`:''}</div>
-    </div>`;
-  }
-  document.getElementById('p-labs').innerHTML=h;
+/* ================= SIMULATEURS ================= */
+const eur=n=>n.toLocaleString("fr-FR",{maximumFractionDigits:0})+" €";
+function renderSims(){
+  document.getElementById("p-sims").innerHTML=
+  "<h1>🧮 Simulateurs</h1><p class=\"sub\">Trois outils pour visualiser ce que « petit mais longtemps » veut dire. Hypothèses de rendement purement illustratives, rien n'est garanti.</p>"
+  +"<div class=\"card\"><h2 style=\"margin-top:0\">1 · Intérêts composés et DCA</h2>"
+  +"<div class=\"grid\"><div>"
+  +"<label>Capital de départ (€)</label><input type=\"number\" id=\"c-p\" value=\"1000\">"
+  +"<label>Versement mensuel (€)</label><input type=\"number\" id=\"c-m\" value=\"150\">"
+  +"<label>Rendement annuel moyen (%)</label><input type=\"number\" id=\"c-r\" value=\"7\" step=\"0.5\">"
+  +"<label>Durée (années)</label><input type=\"number\" id=\"c-y\" value=\"25\">"
+  +"<button class=\"btn\" id=\"c-go\" style=\"margin-top:.7rem\">Calculer</button></div>"
+  +"<div><div class=\"res\" id=\"c-res\"></div><div id=\"c-chart\"></div></div></div></div>"
+  +"<div class=\"card\"><h2 style=\"margin-top:0\">2 · L'impact des frais</h2>"
+  +"<p class=\"sub\">Même capital, même rendement brut : seul le frais change. C'est le paramètre le plus sous-estimé.</p>"
+  +"<div class=\"grid\"><div>"
+  +"<label>Capital de départ (€)</label><input type=\"number\" id=\"f-p\" value=\"10000\">"
+  +"<label>Versement mensuel (€)</label><input type=\"number\" id=\"f-m\" value=\"200\">"
+  +"<label>Durée (années)</label><input type=\"number\" id=\"f-y\" value=\"30\">"
+  +"<button class=\"btn\" id=\"f-go\" style=\"margin-top:.7rem\">Comparer 2 % vs 0,2 %</button></div>"
+  +"<div><div class=\"res\" id=\"f-res\"></div></div></div></div>"
+  +"<div class=\"card\"><h2 style=\"margin-top:0\">3 · Objectif : quel effort mensuel ?</h2>"
+  +"<p class=\"sub\">Fixe un objectif, on calcule ce qu'il faut verser chaque mois pour l'atteindre.</p>"
+  +"<div class=\"grid\"><div>"
+  +"<label>Objectif (€)</label><input type=\"number\" id=\"o-t\" value=\"50000\">"
+  +"<label>Déjà épargné (€)</label><input type=\"number\" id=\"o-p\" value=\"5000\">"
+  +"<label>Rendement annuel (%)</label><input type=\"number\" id=\"o-r\" value=\"6\" step=\"0.5\">"
+  +"<label>Durée (années)</label><input type=\"number\" id=\"o-y\" value=\"15\">"
+  +"<button class=\"btn\" id=\"o-go\" style=\"margin-top:.7rem\">Calculer</button></div>"
+  +"<div><div class=\"res\" id=\"o-res\"></div></div></div></div>";
+  document.getElementById("c-go").onclick=calcCompound;
+  document.getElementById("f-go").onclick=calcFees;
+  document.getElementById("o-go").onclick=calcGoal;
+  calcCompound();calcFees();calcGoal();
 }
-function checkLab(id){
-  const lab=LABS.find(l=>l.id===id);
-  const input=document.getElementById('in-'+id);
-  const val=(input?input.value:'').trim();
-  let ok=false;
-  if(lab.id==='passrob'){ok=passScore(val).score>=4;if(ok)document.getElementById('flag-'+id).innerHTML='🎉 Mot de passe accepté ! Score '+passScore(val).label+' · +'+lab.x+' XP';}
-  else if(lab.id==='sqli'){ok=/'\s*OR\s+'?(1|true)'?\s*=\s*'?(1|true)/i.test(val)||/1\s*=\s*1/i.test(val)&&val.includes("'");document.getElementById('flag-'+id).innerHTML=ok?`🎉 Connexion réussie ! <span class="mono">${val}</span> · +${lab.x} XP`:'';}
-  else if(lab.id==='xss'){ok=/</.test(val)&&/alert\s*\(/i.test(val);}
-  else if(lab.id==='nmap'){ok=/nmap/i.test(val)&&/-sV|--version/i.test(val)&&/10\.0\.0\.5/.test(val);}
-  else if(lab.accept){ok=lab.accept(val);}
-  if(ok){
-    if(!S.labs[id]){S.labs[id]=true;addXP(lab.x);}
-    document.getElementById('err-'+id).style.display='none';
-    const f=document.getElementById('flag-'+id);f.classList.add('show');
-    input.disabled=true;input.closest('.card').querySelector('[data-check]').disabled=true;
-  }else{
-    document.getElementById('err-'+id).style.display='block';
-  }
+function fv(P,m,r,y){
+  const rm=Math.pow(1+r/100,1/12)-1,n=Math.round(y*12);
+  const base=P*Math.pow(1+rm,n);
+  const flow=rm===0?m*n:m*((Math.pow(1+rm,n)-1)/rm);
+  return{total:base+flow,invested:P+m*n,series:(()=>{const a=[];let v=P;for(let i=1;i<=n;i++){v=v*(1+rm)+m;if(i%Math.max(1,Math.round(n/24))===0||i===n)a.push(v);}return a;})()};
 }
-document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-check]');if(c){checkLab(c.dataset.check);return;}
-  const hi=e.target.closest('[data-hint]');if(hi){document.getElementById('hint-'+hi.dataset.hint).style.display='block';}
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&e.target.matches('input[id^="in-"]')){
-    const id=e.target.id.slice(3);
-    if(!e.target.dataset.special)checkLab(id);
-  }
-});
-/* scoreur de mot de passe (localement, rien n'est envoyé) */
-function passScore(p){
-  let sc=0;
-  if(p.length>=12)sc++;else if(p.length>=8)sc+=.5;
-  if(/[A-Z]/.test(p)&&/[a-z]/.test(p))sc++;
-  if(/\d/.test(p))sc++;
-  if(/[^A-Za-z0-9]/.test(p))sc++;
-  if(p.length>=16)sc++;
-  return{score:sc,label:sc>=5?'Excellent 🔐':sc>=4?'Solide ✅':sc>=2?'Faible ⚠️':'Très faible ❌'};
+function chart(series,investedLine){
+  const w=280,hh=110,pad=6,mx=Math.max(...series)||1;
+  const bw=(w-pad*2)/series.length;
+  let bars=series.map((v,i)=>{
+    const bh=Math.max(2,(v/mx)*(hh-20));
+    const inv=(investedLine/mx)*(hh-20);
+    const col=v>=investedLine?"var(--green)":"var(--cyan)";
+    return "<rect x=\""+(pad+i*bw).toFixed(1)+"\" y=\""+(hh-12-bh).toFixed(1)+"\" width=\""+(bw-2).toFixed(1)+"\" height=\""+bh.toFixed(1)+"\" fill=\""+col+"\" opacity=\"0.85\"/>";
+  }).join("");
+  return "<svg viewBox=\"0 0 "+w+" "+hh+"\" style=\"width:100%;margin-top:.6rem\"><line x1=\""+pad+"\" y1=\""+(hh-12-(investedLine/mx)*(hh-20)).toFixed(1)+"\" x2=\""+(w-pad)+"\" y2=\""+(hh-12-(investedLine/mx)*(hh-20)).toFixed(1)+"\" stroke=\"var(--gold)\" stroke-dasharray=\"4 3\"/>"+bars+"</svg>";
 }
-</script>
-<script>
-"use strict";
-/* Page Labs : simulateur SQLi/XSS/nmap intégré sous les labs spéciaux */
-function renderSpecials(){
-  const s=document.getElementById('lab-sqli');
-  if(s&&!s.querySelector('.sim')){
-    const d=document.createElement('div');d.className='sim';d.style.marginTop='.6rem';
-    d.innerHTML='<div style="border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--bg2)">'+
-    '<b>🔒 Portail de connexion (simulation)</b><div style="margin-top:.5rem"><input type="text" id="sim-u" placeholder="Utilisateur"></div>'+
-    '<div style="margin-top:.5rem"><input type="password" id="sim-p" placeholder="Mot de passe"></div>'+
-    '<button class="btn" style="margin-top:.6rem" id="sim-btn">Se connecter</button>'+
-    '<div class="mono" id="sim-out" style="margin-top:.5rem;color:var(--dim);font-size:.8rem">En attente…</div></div>';
-    const inp=s.querySelector('input');inp.before(d);
-    d.querySelector('#sim-btn').onclick=()=>{
-      const u=d.querySelector('#sim-u').value,p=d.querySelector('#sim-p').value;
-      const q=`SELECT * FROM users WHERE user='${u}' AND pass='${p}'`;
-      const vuln=/'\s*OR\s+'?(1|true)'?\s*=\s*'?(1|true)/i.test(u)||/1\s*=\s*1/.test(u)&&u.includes("'");
-      d.querySelector('#sim-out').innerHTML='Requête : <span style="color:var(--cyan)">'+q.replace(/</g,'&lt;')+'</span><br>'+
-        (vuln?'✅ <span style="color:var(--green)">Connexion ! 1 ligne retournée (toute la table) — copie ton payload dans le champ du lab.</span>'
-        :u&&p?'❌ Utilisateur ou mot de passe incorrect.':'Champs vides.');
-    };
-  }
-  const x=document.getElementById('lab-xss');
-  if(x&&!x.querySelector('.sim')){
-    const d=document.createElement('div');d.className='sim';d.style.marginTop='.6rem';
-    d.innerHTML='<div style="border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--bg2)">'+
-    '<b>🔎 Recherche (non échappée !)</b><div style="margin-top:.5rem;display:flex;gap:.5rem"><input type="text" id="xs-q" placeholder="Rechercher…"><button class="btn" id="xs-btn">Go</button></div>'+
-    '<div id="xs-res" style="margin-top:.6rem;font-size:.85rem">Aucun résultat.</div></div>';
-    x.querySelector('input').before(d);
-    d.querySelector('#xs-btn').onclick=()=>{
-      const q=d.querySelector('#xs-q').value;
-      d.querySelector('#xs-res').innerHTML='Résultats pour : '+q; // volontairement non échappé
-      if(/</.test(q)&&/alert\s*\(/i.test(q)){
-        d.querySelector('#xs-res').innerHTML+='<div style="color:var(--green);margin-top:.3rem">⚡ Payload exécuté ! Copie-le dans le champ du lab.</div>';
-      }
-    };
-  }
-  const n=document.getElementById('lab-nmap');
-  if(n&&!n.querySelector('.sim')){
-    const d=document.createElement('div');d.className='sim';d.style.marginTop='.6rem';
-    d.innerHTML='<div class="term mono" style="min-height:120px" id="nm-out"><span style="color:var(--green)">root@kali:~#</span> <span style="color:var(--dim)">tape ta commande puis Entrée</span></div>'+
-    '<div style="display:flex;gap:.5rem;margin-top:.5rem"><input type="text" class="mono" id="nm-in" placeholder="nmap …"><button class="btn" id="nm-btn">Entrée</button></div>';
-    n.querySelector('input').before(d);
-    const run=()=>{
-      const c=d.querySelector('#nm-in').value.trim();if(!c)return;
-      const out=d.querySelector('#nm-out');
-      let res='';
-      if(/^nmap/.test(c)&&/10\.0\.0\.5/.test(c)&&/-sV|--version/i.test(c)){
-        res='Starting Nmap 7.94 ( https://nmap.org )\nPORT    STATE SERVICE VERSION\n22/tcp  open  ssh     OpenSSH 8.9p1\n80/tcp  open  http    Apache 2.4.54\n443/tcp open  https   Apache 2.4.54\nNmap done: 1 IP address (1 host up) scanned';
-      }else if(/^nmap/.test(c)&&/10\.0\.0\.5/.test(c)){
-        res='PORT    STATE SERVICE\n22/tcp  open  ssh\n80/tcp  open  http\n443/tcp open  https\n(Indice : essaie avec -sV pour les versions)';
-      }else{res='Commande invalide ou cible hors périmètre. (Rappel : on ne scanne QUE 10.0.0.5, autorisé.)';}
-      out.innerHTML+=`\n<span style="color:var(--green)">root@kali:~#</span> ${c.replace(/</g,'&lt;')}\n${res.replace(/</g,'&lt;')}`;
-      d.querySelector('#nm-in').value='';
-      if(/-sV|--version/i.test(c)&&/^nmap/.test(c)&&/10\.0\.0\.5/.test(c)){
-        const inp=n.querySelector('input');inp.value='nmap -sV 10.0.0.5';checkLab('nmap');
-      }
-    };
-    d.querySelector('#nm-btn').onclick=run;
-    d.querySelector('#nm-in').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
-  }
+function calcCompound(){
+  const r=fv(+document.getElementById("c-p").value,+document.getElementById("c-m").value,+document.getElementById("c-r").value,+document.getElementById("c-y").value);
+  document.getElementById("c-res").innerHTML=eur(r.total)+"<small>dont "+eur(r.invested)+" versés · gains : "+eur(r.total-r.invested)+"</small>";
+  document.getElementById("c-chart").innerHTML=chart(r.series,r.invested);
 }
+function calcFees(){
+  const P=+document.getElementById("f-p").value,m=+document.getElementById("f-m").value,y=+document.getElementById("f-y").value;
+  const hi=fv(P,m,7-2,y).total,lo=fv(P,m,7-0.2,y).total;
+  document.getElementById("f-res").innerHTML=eur(lo)+"<small>avec 0,2 % de frais (ETF indiciel) contre "+eur(hi)+" avec 2 %</small>"
+  +"<p style=\"margin-top:.4rem;color:var(--red);font-size:.85rem\">Les frais t'ont coûté "+eur(lo-hi)+" : plus qu'un salaire, sans rien faire de mal.</p>";
+}
+function calcGoal(){
+  const T=+document.getElementById("o-t").value,P=+document.getElementById("o-p").value,r=+document.getElementById("o-r").value/100,y=+document.getElementById("o-y").value;
+  const rm=Math.pow(1+r,1/12)-1,n=Math.round(y*12);
+  const need=T-P*Math.pow(1+rm,n);
+  const m=need<=0?0:need*rm/(Math.pow(1+rm,n)-1);
+  document.getElementById("o-res").innerHTML=m===0?"Objectif déjà atteint 🎉":eur(m)+" / mois<small>pendant "+y+" ans à "+(r*100).toFixed(1)+" % par an</small>";
+}
+
 /* ================= QUIZ ================= */
 const QUIZ=[
- {q:'Quel article du Code pénal français sanctionne l\'accès frauduleux à un système ?',o:['Art. 323-1','Art. 432-1','Art. 226-1'],c:0},
- {q:'Que signifie HTTPS par rapport à HTTP ?',o:['Plus rapide','Chiffré avec TLS','Sans cookies'],c:1},
- {q:'Base64 est…',o:['Un chiffrement fort','Un encodage réversible','Un algorithme de hash'],c:1},
- {q:'Quel port utilise SSH par défaut ?',o:['21','22','23'],c:1},
- {q:'Pourquoi saler (salt) les mots de passe ?',o:['Pour accélérer le hash','Contre les tables arc-en-ciel','Pour les rendre plus courts'],c:1},
- {q:'Une injection SQL exploite…',o:['Une requête mal construite','Un mauvais mot de passe','Un certificat expiré'],c:0},
- {q:'Le XSS stocké se distingue du réfléchi car…',o:['Il est plus lent','Le payload est persisté sur le serveur','Il ne marche que sur mobile'],c:1},
- {q:'Un cookie de session devrait avoir…',o:['HttpOnly et Secure','Autocomplete=on','Une durée de 30 jours'],c:0},
- {q:'La première phase d\'un pentest est…',o:['L\'exploitation','La reconnaissance','Le rapport'],c:1},
- {q:'La certification la plus reconnue en pentest offensif est…',o:['OSCP','Excel niveau 2','TOEIC'],c:0},
+ {q:"Avant d'investir, on constitue d'abord…",o:["Un portefeuille crypto","Une épargne de précaution de 3-6 mois","Un PEA"],c:1},
+ {q:"Avec la règle des 72, à 6 % par an ton capital double tous les…",o:["6 ans","12 ans","24 ans"],c:1},
+ {q:"Un ETF, c'est…",o:["Une cryptomonnaie","Un fonds qui réplique un indice","Un livret bancaire"],c:1},
+ {q:"Après 5 ans, les gains d'un PEA sont taxés à…",o:["30 %","17,2 %","0 %"],c:1},
+ {q:"Le plafond de versement du PEA est de…",o:["15 000 €","150 000 €","Illimité"],c:1},
+ {q:"La flat tax française sur les plus-values mobilières est de…",o:["12,8 %","17,2 %","30 %"],c:2},
+ {q:"Le DCA consiste à…",o:["Tout investir d'un coup","Investir une somme fixe chaque mois","Changer de courtier souvent"],c:1},
+ {q:"Face à un crash de 30 %, l'attitude historiquement gagnante est…",o:["Tout vendre","Ne rien vendre et poursuivre ses versements","Acheter en boursouflant avec du crédit"],c:1},
+ {q:"« Pas tes clés, pas tes cryptos » signifie…",o:["Il faut perdre ses clés","Sur un exchange, les cryptos restent à risque","Les clés sont optionnelles"],c:1},
+ {q:"Une plateforme promet 2 % de rendement par jour, garanti. C'est…",o:["Une bonne affaire","Presque certainement une arnaque","Normal pour la crypto"],c:1},
 ];
 let quizState=null;
 function renderQuiz(){
-  document.getElementById('p-quiz').innerHTML=`<h1>🎯 Quiz de vérification</h1>
-  <p class="sub">10 questions qui mélangent tout le parcours. ${S.quizBest!==null?`Ton meilleur score : <b style="color:var(--green)">${S.quizBest}/10</b>`:''}</p>
-  <div class="card"><div id="quiz-zone"></div></div>`;
+  document.getElementById("p-quiz").innerHTML="<h1>🎯 Quiz de vérification</h1>"
+  +"<p class=\"sub\">10 questions qui mélangent tout le parcours. "+(S.quizBest!==null?"Ton meilleur score : <b style=\"color:var(--green)\">"+S.quizBest+"/10</b>":"")+"</p>"
+  +"<div class=\"card\"><div id=\"quiz-zone\"></div></div>";
   startQuiz();
 }
-function startQuiz(){
-  quizState={i:0,score:0};
-  showQ();
-}
+function startQuiz(){quizState={i:0,score:0};showQ();}
 function showQ(){
-  const z=document.getElementById('quiz-zone');
+  const z=document.getElementById("quiz-zone");
   if(quizState.i>=QUIZ.length){
     const sc=quizState.score,bonus=sc*10;
     if(S.quizBest===null||sc>S.quizBest){S.quizBest=sc;}
     save();addXP(bonus);
-    z.innerHTML=`<h2 style="margin:0">Score : ${sc}/10 🏁</h2><p style="color:var(--dim);margin:.5rem 0">+${bonus} XP gagnés</p>
-    ${sc>=8?'<p style="color:var(--green)">Excellent — niveau certifiable ! 🎓</p>':sc>=5?'<p style="color:var(--amber)">Correct — retourne réviser les cours où tu as eu faux.</p>':'<p style="color:var(--red)">Reprends le Parcours depuis le niveau 1.</p>'}
-    <button class="btn" style="margin-top:.6rem" onclick="startQuiz()">Recommencer</button>`;
-    document.getElementById('s-quiz').textContent=S.quizBest+'/10';
+    z.innerHTML="<h2 style=\"margin:0\">Score : "+sc+"/10 🏁</h2><p style=\"color:var(--dim);margin:.5rem 0\">+"+bonus+" XP gagnés</p>"
+    +(sc>=8?"<p style=\"color:var(--green)\">Excellent — tu maîtrises les bases, reste discipliné ! 🎓</p>":sc>=5?"<p style=\"color:var(--gold)\">Correct — relis les cours où tu as eu faux.</p>":"<p style=\"color:var(--red)\">Reprends le Parcours depuis le niveau 1.</p>")
+    +"<button class=\"btn\" style=\"margin-top:.6rem\" onclick=\"startQuiz()\">Recommencer</button>";
+    document.getElementById("s-quiz").textContent=S.quizBest+"/10";
     return;
   }
   const q=QUIZ[quizState.i];
-  z.innerHTML=`<div class="quizq"><b>Question ${quizState.i+1}/10</b><p style="margin:.4rem 0 .6rem">${q.q}</p>
-  ${q.o.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div>`;
-  z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  z.innerHTML="<div class=\"quizq\"><b>Question "+(quizState.i+1)+"/10</b><p style=\"margin:.4rem 0 .6rem\">"+q.q+"</p>"
+  +q.o.map((o,i)=>"<button class=\"opt\" data-o=\""+i+"\">"+o+"</button>").join("")+"</div>";
+  z.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const pick=+b.dataset.o,ok=pick===q.c;
-    b.classList.add(ok?'ok':'ko');
-    if(!ok)z.querySelector(`[data-o="${q.c}"]`).classList.add('ok');
+    b.classList.add(ok?"ok":"ko");
+    if(!ok)z.querySelector("[data-o=\""+q.c+"\"]").classList.add("ok");
     if(ok)quizState.score++;
-    z.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    z.querySelectorAll(".opt").forEach(x=>{x.disabled=true;});
     setTimeout(()=>{quizState.i++;showQ();},900);
   });
 }
+
 /* ================= DICTIONNAIRE ================= */
 const DICO=[
- ['Phishing','Hameçonnage : email/message frauduleux imitant un service de confiance pour voler tes identifiants.'],
- ['Malware','Logiciel malveillant : virus, ver, cheval de Troie, ransomware, spyware…'],
- ['Ransomware','Malware qui chiffre tes fichiers et exige une rançon pour la clé.'],
- ['RAT','Remote Access Trojan : porte dérobée donnant un contrôle à distance complet de la machine.'],
- ['Brute force','Test systématique de toutes les combinaisons de mot de passe possibles.'],
- ['Dictionnaire (attaque)','Test des mots de passe les plus courants et des fuites connues, plus rapide que le brute force.'],
- ['Credential stuffing','Réessayer des identifiants volés sur d\'autres sites (fonctionne car les gens réutilisent leurs mots de passe).'],
- ['Hash','Empreinte à sens unique d\'une donnée (MD5, SHA-256). On ne peut pas "déhasher", seulement comparer.'],
- ['Salt','Valeur aléatoire ajoutée au mot de passe avant hachage, pour tuer les tables précalculées.'],
- ['Rainbow table','Table précalculée de hash pour retrouver des mots de passe sans les recalculer.'],
- ['SQLi','Injection SQL : manipuler une requête de base de données via un champ non sécurisé.'],
- ['XSS','Cross-Site Scripting : injection de JavaScript dans une page vue par d\'autres visiteurs.'],
- ['CSRF','Cross-Site Request Forgery : faire exécuter une action par un utilisateur authentifié à son insu.'],
- ['SSRF','Server-Side Request Forgery : forcer le serveur à faire des requêtes vers l\'intérieur du réseau.'],
- ['IDOR','Insecure Direct Object Reference : accéder aux données d\'un autre en changeant un ID dans l\'URL (?id=123 → 124).'],
- ['Reconnaissance','Phase de collecte d\'informations sur la cible (passive ou active).'],
- ['OSINT','Open Source Intelligence : renseignement à partir des sources publiques (réseaux sociaux, whois, DNS…).'],
- ['Nmap','Outil de référence pour scanner des ports et identifier des services sur une machine.'],
- ['Vulnérabilité','Faiblesse d\'un système exploitable par une menace.'],
- ['Exploit','Code ou technique qui exploite une vulnérabilité.'],
- ['Payload','Charge utile : la partie de l\'attaque qui exécute l\'action malveillante.'],
- ['Zero-day','Vulnérabilité inconnue de l\'éditeur, donc sans correctif disponible.'],
- ['CVE','Identifiant mondial d\'une vulnérabilité publiée (format CVE-année-numéro).'],
- ['CVSS','Échelle de criticité des vulnérabilités de 0 à 10.'],
- ['Périmètre (scope)','Liste signée des systèmes que le pentester a le droit de tester. Rien en dehors.'],
- ['Pentest','Test d\'intrusion encadré contractuellement, avec rapport et remédiations.'],
- ['Bug bounty','Programme où des entreprises récompensent la découverte responsable de failles.'],
- ['CTF','Capture The Flag : compétition de sécurité où l\'on résout des challenges pour trouver des "flags".'],
- ['DVWA','Damn Vulnerable Web Application : app volontairement vulnérable pour s\'entraîner légalement.'],
- ['Privilege escalation','Passage d\'un compte limité aux droits root/admin en exploitant une mauvaise config.'],
- ['Reverse shell','Connexion initiée depuis la machine cible vers l\'attaquant, pour contourner les firewalls.'],
- ['Rootkit','Malware qui se cache au plus profond du système pour rester indétectable.'],
- ['SOC','Security Operations Center : l\'équipe qui surveille et répond aux incidents 24/7.'],
- ['Red team / Blue team','Offensif (attaque simulée) / défensif (détection, réponse). Le purple team relie les deux.'],
- ['Wireshark','Analyseur de paquets réseau : on voit tout ce qui circule sur l\'interface.'],
- ['Burp Suite','Proxy d\'interception : l\'outil central du pentest web.'],
+ ["Action","Un titre de propriété sur une entreprise : tu participes aux bénéfices (dividendes) et à sa valorisation."],
+ ["Obligation","Un prêt à un État ou une entreprise, qui te verse des intérêts. Moins risqué et moins rentable que l'action."],
+ ["ETF","Exchange Traded Fund : un fonds coté qui réplique un indice entier (CAC 40, S&P 500, monde). Frais très bas."],
+ ["Indice","Panier de valeurs représentatif d'un marché : CAC 40 (France), S&P 500 (US), MSCI World (monde développé)."],
+ ["Dividende","Part des bénéfices versée aux actionnaires, en général chaque trimestre ou chaque année."],
+ ["P/E","Price to Earnings : le prix de l'action divisé par le bénéfice par action. Mesure si une action est chère ou bon marché."],
+ ["Volatilité","Amplitude des variations d'un actif. Plus elle est haute, plus le court terme est imprévisible."],
+ ["DCA","Dollar-Cost Averaging : investir une somme fixe à intervalles réguliers, sans essayer de prédire les cours."],
+ ["Allocation","La répartition de ton portefeuille entre classes d'actifs (actions, obligations, or, crypto…)."],
+ ["Diversification","Répartir le risque sur plusieurs lignes, zones et classes d'actifs pour limiter les dégâts d'un seul mauvais investissement."],
+ ["Rééquilibrage","Ramener son allocation aux proportions choisies, une fois par an, en vendant ce qui a trop monté."],
+ ["Bull / Bear market","Marché haussier (bull) ou baissier (bear). Sur le long terme, il y a plus de taureaux que d'ours."],
+ ["Correction","Baisse de 10 à 20 %. Fréquente : environ une fois par an sur les actions."],
+ ["Crash","Chute brutale de plus de 30 %. Historiquement suivie de rebonds, mais jamais garantie à court terme."],
+ ["Courtier","L'intermédiaire qui exécute tes ordres en bourse (banque en ligne, néocourtier). Compare les frais et le fiscal wrapper."],
+ ["Ordre à cours limité","Ordre qui ne s'exécute qu'à ton prix ou mieux. Protège des mauvaises surprises."],
+ ["Ordre au marché","Exécution immédiate au prix disponible. Simple, mais le prix n'est pas garanti."],
+ ["Spread","Écart entre le prix d'achat et le prix de vente. Un coût invisible qui s'ajoute au courtage."],
+ ["TER","Total Expense Ratio : les frais annuels d'un ETF. Vise en dessous de 0,5 %, idéalement 0,1-0,3 %."],
+ ["Capitalisation","ETF capitalisant : les dividendes sont réinvestis automatiquement. Plus simple fiscalement dans un PEA."],
+ ["PEA","Plan d'Épargne en Actions : enveloppe fiscale française, 150 000 € de plafond, gains à 17,2 % après 5 ans."],
+ ["PEA-PME","Extension du PEA pour les petites et moyennes entreprises. Plafond supplémentaire de 225 000 €."],
+ ["Assurance-vie","Enveloppe française souple : fonds euros (garanti), unités de compte, abattement fiscal après 8 ans."],
+ ["CTO","Compte-Titres Ordinaire : enveloppe sans plafond ni restriction géographique, gains taxés à la flat tax."],
+ ["Flat tax (PFU)","30 % de prélèvement global sur les gains boursiers et crypto : 12,8 % d'impôt + 17,2 % de sociaux."],
+ ["PSAN","Registre de l'AMF des prestataires de services en actifs numériques autorisés en France. À vérifier avant d'ouvrir un compte crypto."],
+ ["Blockchain","Grand livre comptable public, répliqué sur des milliers de machines, sans autorité centrale."],
+ ["Bitcoin","Première crypto-monnaie, offre limitée à 21 millions d'unités. La plus décentralisée et la plus liquide."],
+ ["Altcoin","Toute crypto autre que Bitcoin. La majorité finit proche de zéro : prudence extrême."],
+ ["Stablecoin","Crypto adossée à une monnaie fiduciaire (USDC au dollar). Sert de refuge en pleine tempête."],
+ ["Wallet froid","Portefeuille physique hors ligne (Ledger, Trezor) où toi seul détiens les clés privées."],
+ ["Clé privée / seed","La liste de mots qui contrôle tes cryptos. Quiconque la possède vole tout : papier, jamais en ligne."],
+ ["Halving","Événement Bitcoin tous les 4 ans environ : la récompense des mineurs est divisée par deux, ce qui resserre l'offre."],
+ ["Rug pull","Arnaque où les créateurs d'un token disparaissent avec l'argent des acheteurs."],
+ ["FOMO / FUD","Peur de rater le train / peur, incertitude, doute. Deux émotions à bannir de tes décisions."],
+ ["HODL","Meme de la commu crypto : garder ses positions sur le long terme sans paniquer à chaque mouvement."],
 ];
 function renderDico(){
-  document.getElementById('p-dico').innerHTML=`<h1>📖 Dictionnaire du hacker</h1>
-  <p class="sub">${DICO.length} termes essentiels, de la faille web au vocabulaire du métier.</p>
-  <input type="text" id="dico-q" placeholder="Filtrer les termes (ex : sql, hash, xss)…" style="margin:.8rem 0">
-  <div class="card" id="dico-list"></div>`;
-  const draw=(f='')=>{
-    const q=f.trim().toLowerCase();
+  document.getElementById("p-dico").innerHTML="<h1>📖 Dictionnaire de l'investisseur</h1>"
+  +"<p class=\"sub\">"+DICO.length+" termes, du livret A au halving.</p>"
+  +"<input type=\"text\" id=\"dico-q\" placeholder=\"Filtrer les termes (ex : etf, pea, frais)…\" style=\"margin:.8rem 0\">"
+  +"<div class=\"card\" id=\"dico-list\"></div>";
+  const draw=f=>{
+    const q=(f||"").trim().toLowerCase();
     const rows=DICO.filter(d=>!q||d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q));
-    document.getElementById('dico-list').innerHTML=rows.length
-      ?rows.map(d=>`<div class="dt-row"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')
-      :'<p class="sub">Aucun terme trouvé.</p>';
+    document.getElementById("dico-list").innerHTML=rows.length
+      ?rows.map(d=>"<div class=\"dt-row\"><b>"+d[0]+"</b><span>"+d[1]+"</span></div>").join("")
+      :"<p class=\"sub\">Aucun terme trouvé.</p>";
   };
   draw();
-  document.getElementById('dico-q').addEventListener('input',e=>draw(e.target.value));
+  document.getElementById("dico-q").addEventListener("input",e=>draw(e.target.value));
 }
-/* ================= MÉTIER ================= */
-function renderMetier(){
-  document.getElementById('p-metier').innerHTML=`<h1>💼 Métier &amp; certifications</h1>
-  <p class="sub">Le pentester, aussi appelé testeur d\'intrusion, simule des attaques pour renforcer la sécurité. Salaire junior France ≈ 40-45 k€, senior 65 k€+.</p>
-  <h2>Les plateformes pour pratiquer légalement</h2>
-  <div class="grid">
-    <div class="card"><b>TryHackMe</b><p class="sub" style="margin-top:.3rem">Parcours guidés débutant → pro, machine virtuelle dans le navigateur. Le meilleur pour démarrer.</p></div>
-    <div class="card"><b>Root-Me</b><p class="sub" style="margin-top:.3rem">Plateforme française, 500+ challenges classés par difficulté. Gratuite.</p></div>
-    <div class="card"><b>HackTheBox</b><p class="sub" style="margin-top:.3rem">Machines réalistes, la référence pour le niveau intermédiaire à pro.</p></div>
-    <div class="card"><b>PortSwigger Web Security Academy</b><p class="sub" style="margin-top:.3rem">Labs web gratuits créés par les auteurs de Burp Suite. La référence pour le web.</p></div>
-  </div>
-  <h2>Feuille de route des certifications</h2>
-  <div class="card">
-    <div class="dt-row"><b>étape 1 · bases</b><span>CompTIA Security+ ou eJPT (INE) — fondamentaux réseau, système et sécurité.</span></div>
-    <div class="dt-row"><b>étape 2 · web</b><span>Burp Suite Certified Practitioner — after 100 % de la Web Academy.</span></div>
-    <div class="dt-row"><b>étape 3 · pentest</b><span>OSCP (OffSec) — l\'examen 24 h le plus respecté du secteur. Alternative : PNPT, CRTP.</span></div>
-    <div class="dt-row"><b>étape 4 · spécialisation</b><span>OSEP (offensif avancé), OSWE (web avancé), OSED (développement d\'exploits).</span></div>
-  </div>
-  <h2>Les métiers autour</h2>
-  <div class="grid">
-    <div class="card"><b>Pentester / Red Team</b><p class="sub" style="margin-top:.3rem">Attaque sur mandat. Ce que le parcours te prépare à devenir.</p></div>
-    <div class="card"><b>Analyste SOC / Blue Team</b><p class="sub" style="margin-top:.3rem">Détecte et répond aux intrusions. Porte d\'entrée très courante dans la cyber.</p></div>
-    <div class="card"><b>AppSec / Dév sécurisé</b><p class="sub" style="margin-top:.3rem">Sécurise le code et les applications dès la conception.</p></div>
-    <div class="card"><b>Consultant GRC / auditeur</b><p class="sub" style="margin-top:.3rem">Normes (ISO 27001, NIS2), conformité, gestion des risques.</p></div>
-  </div>`;
+
+/* ================= OÙ ACHETER ================= */
+function renderOu(){
+  document.getElementById("p-ou").innerHTML="<h1>🏦 Où acheter, concrètement ?</h1>"
+  +"<div class=\"legal\">⚖️ Aucun nom n'est une recommandation : choisis toujours en comparant frais, régulation et fiscalité. Les plateformes citées le sont à titre d'exemples connus, pas de conseil.</div>"
+  +"<h2>Critères pour choisir un courtier (bourse/ETF)</h2>"
+  +"<div class=\"card\"><ul style=\"margin-left:1.2rem;font-size:.9rem\">"
+  +"<li><b>Régulation :</b> agrément ACPR / AMF en France, fonds client segregés</li>"
+  +"<li><b>Enveloppes :</b> propose-t-il un PEA, une assurance-vie, un CTO ?</li>"
+  +"<li><b>Frais :</b> ordre, garde, change, et TER des ETF accessibles</li>"
+  +"<li><b>Pratique :</b> DCA automatisé, fractions d'actions, app solide</li>"
+  +"<li>Exemples souvent cités en France : banques en ligne (Fortuneo, BoursoBank…), néocourtiers (Trade Republic…)</li>"
+  +"</ul></div>"
+  +"<h2>Critères pour choisir une plateforme crypto</h2>"
+  +"<div class=\"card\"><ul style=\"margin-left:1.2rem;font-size:.9rem\">"
+  +"<li><b>Enregistrement PSAN</b> auprès de l'AMF (liste blanche officielle)</li>"
+  +"<li><b>Réputation et historique</b> : aucune faille majeure, preuves de réserves</li>"
+  +"<li><b>Frais :</b> ~0,1-0,5 % par transaction sur les plateformes sérieuses</li>"
+  +"<li>Exemples souvent cités : Kraken, Coinbase, Bitstack (acteurs régulés)</li>"
+  +"</ul></div>"
+  +"<h2>Les 7 drapeaux rouges d'une arnaque 🚩</h2>"
+  +"<div class=\"danger\"><ol style=\"margin-left:1.2rem\">"
+  +"<li>Rendement garanti (au-delà de quelques % par an, ça n'existe pas)</li>"
+  +"<li>Pression : « offre valable aujourd'hui seulement »</li>"
+  +"<li>Contact issu d'Instagram, WhatsApp, Telegram ou d'un faux support</li>"
+  +"<li>Paiement par virement vers un particulier ou en crypto vers un inconnu</li>"
+  +"<li>Application hors des stores officiels (APK à installer)</li>"
+  +"<li>« Gestionnaire » qui trade pour toi avec des captures d'écran de gains</li>"
+  +"<li>Plateforme introuvable sur les registres AMF / ACPR</li>"
+  +"</ol></div>"
+  +"<h2>La liste de contrôle avant le premier achat</h2>"
+  +"<div class=\"card\"><ul style=\"margin-left:1.2rem;font-size:.9rem\">"
+  +"<li>Épargne de précaution en place (3-6 mois de dépenses)</li>"
+  +"<li>Horizon d'investissement fixé (8-10 ans minimum en bourse)</li>"
+  +"<li>Montant que tu peux perdre sans changer ta vie (surtout en crypto)</li>"
+  +"<li>PEA ouvert avant un CTO (fiscalité plus douce)</li>"
+  +"<li>Plan DCA écrit et automatisé, rééquilibrage annuel noté dans l'agenda</li>"
+  +"</ul></div>";
 }
+
 /* ================= RENDU GLOBAL ================= */
 function render(p){
-  if(p==='parcours')renderParcours();
-  if(p==='labs'){renderLabs();renderSpecials();}
-  if(p==='quiz')renderQuiz();
-  if(p==='dico')renderDico();
-  if(p==='metier')renderMetier();
+  if(p==="parcours")renderParcours();
+  if(p==="sims")renderSims();
+  if(p==="quiz")renderQuiz();
+  if(p==="dico")renderDico();
+  if(p==="ou")renderOu();
   refreshStats();
 }
 function refreshStats(){
-  document.getElementById('s-labs').textContent=Object.keys(S.labs).length+'/'+LABS.length;
-  document.getElementById('s-lessons').textContent=Object.keys(S.lessons).length+'/15';
-  document.getElementById('s-quiz').textContent=S.quizBest===null?'—':S.quizBest+'/10';
-  document.getElementById('s-lvl').textContent=level()[1];
-  const btn=document.querySelector('#reset');if(btn&&!btn.dataset.b){btn.dataset.b=1;btn.onclick=()=>{if(confirm('Effacer toute ta progression ?')){localStorage.removeItem(SKEY);location.reload();}};}
+  document.getElementById("s-lessons").textContent=Object.keys(S.lessons).length+"/15";
+  document.getElementById("s-quiz").textContent=S.quizBest===null?"—":S.quizBest+"/10";
+  document.getElementById("s-lvl").textContent=level()[1];
+  const btn=document.getElementById("reset");
+  if(btn&&!btn.dataset.b){btn.dataset.b=1;btn.onclick=()=>{if(confirm("Effacer toute ta progression ?")){localStorage.removeItem(SKEY);location.reload();}};}
 }
+/* Règles d'or sur l'accueil */
+document.getElementById("regles").innerHTML="<h2>Les 5 règles d'or</h2><div class=\"grid\">"
++"<div class=\"card\"><b>1. Épargne d'abord</b><p class=\"sub\" style=\"font-size:.85rem\">3-6 mois de dépenses de côté avant tout investissement.</p></div>"
++"<div class=\"card\"><b>2. Long terme</b><p class=\"sub\" style=\"font-size:.85rem\">En bourse, on ne parle que d'horizon 8-10 ans minimum.</p></div>"
++"<div class=\"card\"><b>3. Diversifie</b><p class=\"sub\" style=\"font-size:.85rem\">Un ETF monde couvre déjà des milliers d'entreprises.</p></div>"
++"<div class=\"card\"><b>4. Des frais au minimum</b><p class=\"sub\" style=\"font-size:.85rem\">0,2 % au lieu de 2 % par an, c'est une maison de plus à la retraite.</p></div>"
++"<div class=\"card\"><b>5. Zéro émotion</b><p class=\"sub\" style=\"font-size:.85rem\">Plan écrit, DCA automatique, on ne regarde pas tous les jours.</p></div>"
++"</div>";
 refreshXP();refreshStats();
 </script>
 </body>

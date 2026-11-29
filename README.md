@@ -1,19 +1,19 @@
-# 🛡️ HackAcademy — Apprendre le piratage éthique de A à Z
+# 📈 InvestAcademy — Apprends à investir en bourse et en crypto
 
-Site 100% statique (HTML/CSS/JS pur, aucun serveur, aucune dépendance) pour apprendre le piratage éthique en français, du niveau débutant jusqu'au niveau professionnel.
+Site 100% statique (HTML/CSS/JS pur, aucun serveur, aucune dépendance, aucune pub) pour apprendre à investir sérieusement, en français, du niveau débutant jusqu'à la gestion patrimoniale.
 
 ## Contenu
 
-- 🗺️ **Parcours** : 15 cours répartis sur 5 niveaux (cadre légal, Linux, réseaux, HTTP, cryptographie, SQLi, XSS, CSRF, OSINT, privesc, forensics, méthodologie...)
-- 🧪 **Labs** : 10 challenges interactifs de difficulté croissante (Base64, César, mot de passe solide, injection SQL simulée, XSS, analyse de logs, hash, nmap, CVE, rapport de pentest)
+- 🗺️ **Parcours** : 15 cours sur 5 niveaux (fondations, bourse et ETF, gestion de portefeuille, fiscalité française PEA/assurance-vie/flat tax, crypto et sécurité)
+- 🧮 **3 simulateurs** : intérêts composés et DCA avec graphique, impact des frais (2 % vs 0,2 %), calcul d'objectif d'épargne
 - 🎯 **Quiz** de vérification des connaissances
-- 📖 **Dictionnaire** : 36 termes essentiels de la cybersécurité
-- 💼 **Métier & Certifs** : feuille de route vers eJPT, BSCP, OSCP et les métiers de la cyber
+- 📖 **Dictionnaire** : 36 termes de l'investisseur
+- 🏦 **Où acheter** : critères de choix des courtiers et plateformes crypto, liste des 7 drapeaux rouges d'arnaque
 - ⚡ Système d'XP et de niveaux, progression sauvegardée localement (localStorage)
 
-## ⚠️ Cadre légal
+## ⚠️ Avertissement
 
-Tous les exercices sont des simulations. Les techniques présentées ne doivent être utilisées QUE sur des environnements dont vous avez l'autorisation explicite (labs, VMs, plateformes comme Root-Me, TryHackMe, HackTheBox, ou missions de bug bounty). L'accès frauduleux à un système informatique est un délit (art. 323-1 du Code pénal français).
+Site purement éducatif, sans conseil en investissement. Investir en bourse ou en crypto comporte un risque de perte en capital. Les performances passées ne préjugent pas des performances futures.
 
 ## Déploiement
 
