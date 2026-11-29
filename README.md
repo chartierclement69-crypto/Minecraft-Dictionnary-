@@ -1,20 +1,21 @@
-# 👑 K1NGSEC — Académie de hacking éthique
+# 👑 K1NGSEC — Académie de hacking éthique (v2)
 
-Site 100% statique (HTML/CSS/JS pur, aucun serveur, aucune dépendance, aucune pub) pour apprendre le hacking éthique en français, style Root-Me / TryHackMe, du rang débutant jusqu'au niveau pro.
+Site 100% statique (HTML/CSS/JS pur, un seul fichier, zéro dépendance, zéro pub) : une académie de hacking éthique en français, dans l'esprit de TryHackMe et Root-Me, en mieux.
 
 ## Contenu
 
-- 🗺️ **Parcours** : 15 cours sur 5 rangs (cadre légal, Linux, réseaux, web, hash, cryptographie, SQLi, XSS, CSRF, OSINT, privesc, forensics, méthodologie, certifications, métier)
-- 💻 **Terminal** : 12 challenges interactifs à flags (format K1NG{...}) : Base64, César, mot de passe, hash, injection SQL simulée, XSS, analyse de logs, nmap, JWT, phishing, Wi-Fi, rapport de pentest
-- 🏆 **Arène** : CTF Express chronométré (8 questions, 60 s) contre un classement
-- 🤖 **JARVIS** : assistant local qui génère des scripts d'entraînement éthiques (nmap, base64, mots de passe, analyse de logs, rapport de pentest...) dans le navigateur, sans envoyer de données
-- 🎯 **Quiz** de 10 questions, 📖 **dictionnaire** de 36 termes
-- ⚡ XP, 6 rangs et progression sauvegardée localement (localStorage)
+- 🖥️ **6 machines à piller** avec un vrai shell simulé dans la page : `help`, `ls`, `ls -a`, `cat`, `nmap`, `submit K1NG{flag}` — fichiers cachés, logs d'injection SQL, JWT à décoder, forensics, bastion final
+- ⚡ **6 micro-challenges** : Base64, César/ROT13, identification de hash, analyse de logs, JWT, détection de phishing
+- 🗺️ **Parcours** : 15 cours sur 5 rangs (légal, Linux, réseaux, web, hash, crypto, SQLi, XSS, CSRF, OSINT, privesc, forensics, rapport, certifications, métier)
+- 🤖 **JARVIS** : assistant local (aucune donnée ne sort du navigateur) qui explique les notions et génère des scripts d'entraînement éthiques copiables en un clic
+- 🏆 **Arène** : CTF Express chronométré contre un classement
+- 🎯 **Quiz** de 10 questions, 📖 **dictionnaire** de 36 termes, **8 trophées** à débloquer
+- ⚡ XP, 6 rangs (Script Kiddie → Roi/Pentester), progression en localStorage
 
 ## ⚠️ Manifeste
 
-Challenges 100% simulés. Les techniques ne doivent être utilisées QUE sur des environnements autorisés (labs, VMs, bug bounty). L'accès frauduleux à un système informatique est un délit (art. 323-1 du Code pénal français).
+Machines 100% simulées. À n'utiliser QUE sur des environnements autorisés. L'accès frauduleux à un système est un délit (art. 323-1 du Code pénal français).
 
 ## Déploiement
 
-GitHub Pages via le workflow `.github/workflows/deploy-pages.yml` : chaque push sur la branche principale est déployé automatiquement.
+GitHub Pages via `.github/workflows/deploy-pages.yml`, déploiement automatique à chaque push.

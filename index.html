@@ -6,56 +6,72 @@
 <title>K1NGSEC — Académie de hacking éthique</title>
 <style>
   :root{
-    --bg:#07090d; --bg2:#0d1219; --card:#111823; --line:#1f2e40;
-    --txt:#d8e4f0; --dim:#7d93aa; --green:#39ff88; --gold:#ffc857;
+    --bg:#05070b; --bg2:#0b111a; --card:#0e1622; --line:#1c2c40;
+    --txt:#dbe7f3; --dim:#7c92a9; --green:#39ff88; --gold:#ffc857;
     --cyan:#43d9ff; --red:#ff5c6c; --purple:#a970ff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;min-height:100vh}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.10;pointer-events:none}
+  .scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.12) 3px 4px)}
   .mono{font-family:"Cascadia Code","Fira Code",Consolas,monospace}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.04;
-    background-image:repeating-linear-gradient(0deg,transparent 0 2px,var(--green) 2px 3px)}
-  header{position:sticky;top:0;z-index:10;background:rgba(7,9,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:.6rem 1rem}
-  .topbar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;max-width:1100px;margin:auto}
-  .logo{font-weight:800;font-size:1.2rem;letter-spacing:1px;white-space:nowrap}
+  header{position:sticky;top:0;z-index:20;background:rgba(5,7,11,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;padding:.7rem 1rem;max-width:1100px;margin:auto}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:1px;white-space:nowrap;text-shadow:0 0 18px rgba(57,255,136,.45)}
   .logo .crown{color:var(--gold)}
   .logo b{color:var(--green)}
-  .logo small{color:var(--dim);font-weight:400;font-size:.65rem;display:block;letter-spacing:3px}
+  .logo small{color:var(--dim);font-weight:400;font-size:.62rem;display:block;letter-spacing:4px}
   .xpwrap{flex:1;min-width:170px}
-  .xpbar{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-  .xpbar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .5s}
-  .xptxt{font-size:.68rem;color:var(--dim);margin-top:2px}
-  nav{display:flex;gap:.4rem;flex-wrap:wrap;max-width:1100px;margin:.6rem auto 0}
-  nav button{background:var(--bg2);border:1px solid var(--line);color:var(--dim);padding:.45rem .8rem;border-radius:8px;cursor:pointer;font-size:.85rem;transition:.2s}
-  nav button:hover{color:var(--txt);border-color:var(--green)}
-  nav button.active{background:#12281c;color:var(--green);border-color:var(--green)}
-  main{max-width:1100px;margin:auto;padding:1.2rem;position:relative;z-index:1}
+  .xpbar{height:11px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .xpbar>div{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%;transition:width .6s;box-shadow:0 0 12px rgba(57,255,136,.6)}
+  .xptxt{font-size:.68rem;color:var(--dim);margin-top:3px}
+  nav{display:flex;gap:.4rem;flex-wrap:nowrap;overflow-x:auto;padding:.5rem 1rem .7rem;max-width:1100px;margin:auto;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);color:var(--dim);padding:.45rem .85rem;border-radius:9px;cursor:pointer;font-size:.85rem;transition:.2s}
+  nav button:hover{color:var(--txt);border-color:var(--green);box-shadow:0 0 10px rgba(57,255,136,.25)}
+  nav button.active{background:#12281c;color:var(--green);border-color:var(--green);box-shadow:0 0 14px rgba(57,255,136,.35)}
+  main{max-width:1100px;margin:auto;padding:1.2rem;position:relative;z-index:2}
   section.page{display:none}
-  section.page.active{display:block;animation:fade .3s}
-  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-  h1{font-size:1.7rem;margin-bottom:.4rem}
-  h2{font-size:1.25rem;margin:1.2rem 0 .6rem;color:var(--cyan)}
+  section.page.active{display:block;animation:fade .35s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+  h1{font-size:1.8rem;margin-bottom:.4rem}
+  h2{font-size:1.25rem;margin:1.3rem 0 .6rem;color:var(--cyan)}
   .sub{color:var(--dim)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+  .glow{background:linear-gradient(90deg,var(--green),var(--gold),var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:glide 6s linear infinite;background-size:200%}
+  @keyframes glide{from{background-position:0%}to{background-position:200%}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem;transition:.25s}
+  .card:hover{border-color:#2c4260;box-shadow:0 6px 24px rgba(0,0,0,.4)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem}
-  .badge{display:inline-block;font-size:.65rem;padding:.15rem .5rem;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
+  .badge{display:inline-block;font-size:.65rem;padding:.15rem .55rem;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
   .badge.t1{color:var(--green);border-color:var(--green)}
   .badge.t2{color:var(--cyan);border-color:var(--cyan)}
   .badge.t3{color:var(--gold);border-color:var(--gold)}
   .badge.t4{color:var(--red);border-color:var(--red)}
-  .btn{background:#12281c;color:var(--green);border:1px solid var(--green);padding:.5rem 1rem;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s}
-  .btn:hover{background:#1a3d29}
+  .btn{background:#12281c;color:var(--green);border:1px solid var(--green);padding:.5rem 1rem;border-radius:9px;cursor:pointer;font-size:.9rem;transition:.2s}
+  .btn:hover{background:#1a3d29;box-shadow:0 0 14px rgba(57,255,136,.35)}
   .btn.ghost{background:transparent;color:var(--dim);border-color:var(--line)}
   .btn.gold{color:var(--gold);border-color:var(--gold);background:#2c240f}
-  .btn[disabled]{opacity:.5;cursor:not-allowed}
-  input[type=text],textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.55rem .7rem;border-radius:8px;font-size:.9rem}
-  input:focus,textarea:focus{outline:1px solid var(--green)}
-  .legal{border:1px solid var(--gold);background:rgba(255,200,87,.07);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.55rem .7rem;border-radius:9px;font-size:.9rem}
+  input:focus{outline:1px solid var(--green);box-shadow:0 0 8px rgba(57,255,136,.3)}
+  .legal{border:1px solid var(--gold);background:rgba(255,200,87,.07);border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem}
   .legal b{color:var(--gold)}
-  .term{background:#04070b;border:1px solid var(--line);border-radius:10px;padding:1rem;font-size:.85rem;white-space:pre-wrap;overflow-x:auto}
+  .term{background:#03060a;border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:.84rem;white-space:pre-wrap;overflow-x:auto;position:relative}
   .term .p{color:var(--green)}
-  .flag{border:1px solid var(--green);background:rgba(57,255,136,.08);color:var(--green);border-radius:10px;padding:.7rem 1rem;margin-top:.6rem;display:none}
-  .flag.show{display:block}
+  .term .sys{color:var(--purple)}
+  .term .warn{color:var(--gold)}
+  .tbar{display:flex;gap:.4rem;padding:.45rem .7rem;background:#0a0f16;border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;align-items:center}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .ttitle{font-size:.7rem;color:var(--dim);margin-left:.4rem}
+  .twrap .term{border-radius:0 0 12px 12px}
+  .caret{display:inline-block;width:8px;height:1em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .flagbox{border:1px solid var(--green);background:rgba(57,255,136,.08);color:var(--green);border-radius:12px;padding:.7rem 1rem;margin-top:.6rem;display:none;box-shadow:0 0 18px rgba(57,255,136,.25)}
+  .flagbox.show{display:block;animation:pop .4s}
+  @keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
   .err{color:var(--red);font-size:.8rem;margin-top:.4rem;display:none}
   .done{color:var(--green)}
   .lvl-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
@@ -66,35 +82,45 @@
   .lesson.done{border-left-color:var(--green)}
   .lesson p{color:var(--dim);font-size:.88rem;margin:.3rem 0}
   .lesson ul{margin:.3rem 0 .5rem 1.2rem;color:var(--txt);font-size:.88rem}
-  .quizq button.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.5rem .8rem;border-radius:8px;margin:.3rem 0;cursor:pointer}
+  .quizq button.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:.5rem .8rem;border-radius:9px;margin:.3rem 0;cursor:pointer;transition:.2s}
   .quizq button.opt:hover{border-color:var(--cyan)}
   .quizq button.opt.ok{border-color:var(--green);color:var(--green)}
   .quizq button.opt.ko{border-color:var(--red);color:var(--red)}
   .dt-row{display:grid;grid-template-columns:170px 1fr;gap:.6rem;border-bottom:1px solid var(--line);padding:.55rem 0;font-size:.88rem}
   .dt-row b{color:var(--cyan)}
   @media(max-width:640px){.dt-row{grid-template-columns:1fr}}
-  .stat{text-align:center;padding:.8rem}
-  .stat b{font-size:1.5rem;color:var(--green);display:block}
+  .stat{text-align:center;padding:.9rem}
+  .stat b{font-size:1.6rem;color:var(--green);display:block;text-shadow:0 0 14px rgba(57,255,136,.4)}
   .stat span{font-size:.75rem;color:var(--dim)}
   .path{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--dim);margin-top:.5rem;flex-wrap:wrap}
   .step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:.15rem .6rem}
-  pre.code{background:#04070b;border:1px solid var(--line);border-radius:10px;padding:.8rem;font-size:.8rem;overflow-x:auto;white-space:pre-wrap;margin:.5rem 0}
+  pre.code{background:#03060a;border:1px solid var(--line);border-radius:10px;padding:.8rem;font-size:.8rem;overflow-x:auto;white-space:pre-wrap;margin:.5rem 0}
   .copy{font-size:.7rem;background:var(--bg2);border:1px solid var(--line);color:var(--dim);border-radius:6px;padding:.15rem .5rem;cursor:pointer}
-  .chat{display:flex;flex-direction:column;gap:.6rem;min-height:280px;max-height:430px;overflow-y:auto;padding:.2rem}
-  .msg{max-width:85%;padding:.6rem .8rem;border-radius:12px;font-size:.9rem}
+  .chat{display:flex;flex-direction:column;gap:.6rem;min-height:260px;max-height:420px;overflow-y:auto;padding:.2rem}
+  .msg{max-width:88%;padding:.6rem .8rem;border-radius:12px;font-size:.9rem}
   .msg.bot{background:var(--bg2);border:1px solid var(--line);align-self:flex-start}
   .msg.me{background:#12281c;border:1px solid var(--green);align-self:flex-end}
   .lb{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:.45rem 0;font-size:.9rem}
   .lb .pts{color:var(--gold)}
-  .timer{font-size:1.6rem;color:var(--gold);font-weight:700}
-  footer{text-align:center;color:var(--dim);font-size:.75rem;padding:2rem 1rem;border-top:1px solid var(--line);margin-top:2rem}
+  .timer{font-size:1.7rem;color:var(--gold);font-weight:700}
+  .machine{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:.9rem;background:var(--card)}
+  .machine .head{padding:.8rem 1rem;border-bottom:1px solid var(--line);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .machine .head b{font-size:1rem}
+  .machine .body{padding:1rem}
+  .obj{font-size:.8rem;color:var(--dim);margin:.3rem 0 .5rem 1.2rem;list-style:square}
+  .bdg{display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;background:var(--bg2);font-size:.85rem;opacity:.35;transition:.3s}
+  .bdg.on{opacity:1;border-color:var(--gold);box-shadow:0 0 14px rgba(255,200,87,.25)}
+  .bdg .ic{font-size:1.5rem}
+  footer{text-align:center;color:var(--dim);font-size:.75rem;padding:2rem 1rem;border-top:1px solid var(--line);margin-top:2rem;position:relative;z-index:2}
 </style>
 </head>
 <body>
+<canvas id="matrix"></canvas>
+<div class="scan"></div>
 
 <header>
   <div class="topbar">
-    <div class="logo"><span class="crown">👑</span> K1NG<b>SEC</b><small>ÉTHIQUE · PENTEST · CTF</small></div>
+    <div class="logo"><span class="crown">👑</span> K1NG<b>SEC</b><small>ÉTHIQUE · PENTEST · CTF · V2</small></div>
     <div class="xpwrap">
       <div class="xpbar"><div id="xpbar"></div></div>
       <div class="xptxt mono" id="xptxt">Rang 1 · Script Kiddie · 0 XP</div>
@@ -103,7 +129,8 @@
   <nav id="nav">
     <button data-p="accueil" class="active">🏠 QG</button>
     <button data-p="parcours">🗺️ Parcours</button>
-    <button data-p="terminal">💻 Terminal</button>
+    <button data-p="machines">🖥️ Machines</button>
+    <button data-p="micro">⚡ Micro-challenges</button>
     <button data-p="arene">🏆 Arène</button>
     <button data-p="jarvis">🤖 JARVIS</button>
     <button data-p="quiz">🎯 Quiz</button>
@@ -114,58 +141,77 @@
 <main>
   <section class="page active" id="p-accueil">
     <div class="legal">⚖️ <b>Manifeste :</b> ici on apprend à casser pour mieux protéger. Tout s'applique <b>uniquement</b> sur des machines autorisées (labs, VMs, plateformes légales). Accéder à un système sans autorisation est un délit (art. 323-1 du Code pénal). Le roi agit toujours avec un permis.</div>
-    <h1>Deviens le roi de la sécurité 👑</h1>
-    <p class="sub">K1NGSEC est une académie de hacking éthique : parcours complet, terminal de challenges à craquer, arène de compétition et JARVIS, ton assistant qui génère des scripts éthiques.</p>
+    <h1>Bienvenue au <span class="glow">quartier général</span> 👑</h1>
+    <p class="sub" id="typeline"></p>
     <div class="grid" style="margin:1.2rem 0">
-      <div class="card stat"><b id="s-labs">0/12</b><span>Flags capturés</span></div>
+      <div class="card stat"><b id="s-flags">0/12</b><span>Flags capturés</span></div>
       <div class="card stat"><b id="s-lessons">0/15</b><span>Cours terminés</span></div>
       <div class="card stat"><b id="s-arene">—</b><span>Record Arène</span></div>
+      <div class="card stat"><b id="s-quiz">—</b><span>Meilleur quiz</span></div>
       <div class="card stat"><b id="s-lvl">1</b><span>Rang</span></div>
     </div>
-    <h2>Ton montée en puissance</h2>
+    <h2>Ta montée en puissance</h2>
     <div class="path">
       <span class="step">1. Apprends (Parcours)</span> →
-      <span class="step">2. Craque (Terminal)</span> →
-      <span class="step">3. Affronte (Arène)</span> →
-      <span class="step">4. Automatise (JARVIS)</span> →
-      <span class="step">5. Certifie-toi</span>
+      <span class="step">2. Pille des machines (Machines)</span> →
+      <span class="step">3. Sprints (Challenges)</span> →
+      <span class="step">4. Affronte (Arène)</span> →
+      <span class="step">5. Automatise (JARVIS)</span>
     </div>
-    <div style="margin-top:1.2rem">
-      <button class="btn" onclick="go('parcours')">Commencer l'entraînement →</button>
-      <button class="btn gold" onclick="go('terminal')">Craquer un premier flag</button>
-    </div>
+    <h2>Tes trophées</h2>
+    <div class="grid" id="badges"></div>
     <h2>Les 5 règles du roi</h2>
     <div class="grid">
       <div class="card"><b>1. Permission d'abord</b><p class="sub" style="font-size:.85rem">Pas de cible sans autorisation écrite. Jamais.</p></div>
       <div class="card"><b>2. Comprendre avant de casser</b><p class="sub" style="font-size:.85rem">Réseaux, Linux, web : les bases font les champions.</p></div>
       <div class="card"><b>3. Documenter</b><p class="sub" style="font-size:.85rem">Un exploit sans preuve ni rapport ne sert à rien.</p></div>
-      <div class="card"><b>4. Responsabilité</b><p class="sub" style="font-size:.85rem">Tu révèles une faille de façon responsable (divulgation coordonnée).</p></div>
-      <div class="card"><b>5. Progression</b><p class="sub" style="font-size:.85rem">12 flags, 15 cours, 1 rang à chaque palier. La couronne se gagne.</p></div>
+      <div class="card"><b>4. Responsabilité</b><p class="sub" style="font-size:.85rem">Révélation coordonnée : la faille se partage d'abord avec le propriétaire.</p></div>
+      <div class="card"><b>5. Progression</b><p class="sub" style="font-size:.85rem">6 machines, 6 challenges, 15 cours. La couronne se gagne.</p></div>
     </div>
     <div style="margin-top:1.4rem"><button class="btn ghost" id="reset">Réinitialiser ma progression</button></div>
   </section>
 
   <section class="page" id="p-parcours"></section>
-  <section class="page" id="p-terminal"></section>
+  <section class="page" id="p-machines"></section>
+  <section class="page" id="p-micro"></section>
   <section class="page" id="p-arene"></section>
   <section class="page" id="p-jarvis"></section>
   <section class="page" id="p-quiz"></section>
   <section class="page" id="p-dico"></section>
 </main>
 
-<footer>K1NGSEC · académie de hacking éthique · challenges 100% simulés et légaux · fait avec ❤️ et un terminal.</footer>
+<footer>K1NGSEC v2 · académie de hacking éthique · machines 100% simulées et légales · fait avec ❤️ et un terminal.</footer>
 
 <script>
 "use strict";
+/* ================= PLUIE MATRIX ================= */
+(function(){
+  const c=document.getElementById("matrix"),x=c.getContext("2d");
+  const chars="01<KINGSEC/>{}$#".split("");
+  let cols,drops;
+  function size(){c.width=innerWidth;c.height=innerHeight;cols=Math.floor(c.width/14);drops=Array(cols).fill(0).map(()=>Math.random()*c.height/14);}
+  size();addEventListener("resize",size);
+  setInterval(()=>{
+    x.fillStyle="rgba(5,7,11,0.08)";x.fillRect(0,0,c.width,c.height);
+    x.fillStyle="rgba(57,255,136,0.5)";x.font="12px monospace";
+    for(let i=0;i<cols;i++){
+      x.fillText(chars[Math.floor(Math.random()*chars.length)],i*14,drops[i]*14);
+      if(drops[i]*14>c.height&&Math.random()>0.975)drops[i]=0;
+      drops[i]++;
+    }
+  },60);
+})();
+
 /* ================= ÉTAT / RANGS ================= */
-const SKEY="k1ngsec-v1";
+const SKEY="k1ngsec-v2";
 let S=JSON.parse(localStorage.getItem(SKEY)||"{}");
-S.xp=S.xp||0; S.labs=S.labs||{}; S.lessons=S.lessons||{}; S.arene=S.arene||0;
+S.xp=S.xp||0; S.flags=S.flags||{}; S.lessons=S.lessons||{}; S.arene=S.arene||0; S.quizBest=S.quizBest||null;
 const save=()=>localStorage.setItem(SKEY,JSON.stringify(S));
-const RANKS=[[0,1,"Script Kiddie"],[200,2,"Novice"],[420,3,"Opérateur"],[700,4,"Intrus"],[1050,5,"Élite"],[1500,6,"Roi / Pentester"]];
+const RANKS=[[0,1,"Script Kiddie"],[250,2,"Novice"],[520,3,"Opérateur"],[850,4,"Intrus"],[1250,5,"Élite"],[1700,6,"Roi / Pentester"]];
 function rank(){let r=RANKS[0];for(const R of RANKS){if(S.xp>=R[0])r=R;}return r;}
 function nextRank(){for(const R of RANKS){if(S.xp<R[0])return R;}return null;}
 function addXP(n){S.xp+=n;save();refreshXP();flash("+"+n+" XP ⚡");}
+function spendXP(n){if(S.xp>=n){S.xp-=n;save();refreshXP();return true;}return false;}
 function refreshXP(){
   const r=rank(),nx=nextRank();
   const base=RANKS.find(R=>R[1]===r[1])[0];
@@ -176,7 +222,7 @@ function refreshXP(){
 function flash(msg){
   const d=document.createElement("div");
   d.textContent=msg;d.className="mono";
-  d.style.cssText="position:fixed;top:14px;right:14px;z-index:99;background:#12281c;border:1px solid var(--green);color:var(--green);padding:.5rem .9rem;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.5);transition:opacity .5s";
+  d.style.cssText="position:fixed;top:14px;right:14px;z-index:99;background:#12281c;border:1px solid var(--green);color:var(--green);padding:.5rem .9rem;border-radius:9px;box-shadow:0 4px 20px rgba(0,0,0,.6);transition:opacity .5s";
   document.body.appendChild(d);
   setTimeout(()=>{d.style.opacity="0";},1400);setTimeout(()=>{d.remove();},2000);
 }
@@ -232,7 +278,7 @@ const PARCOURS=[
  ]},
 ];
 function renderParcours(){
-  let h=`<h1>🗺️ Parcours d'entraînement</h1><p class="sub">15 cours sur 5 rangs. Chaque cours lu rapporte des XP : la théorie alimente le terminal.</p>`;
+  let h=`<h1>🗺️ Parcours d'entraînement</h1><p class="sub">15 cours sur 5 rangs. Chaque cours lu rapporte des XP : la théorie alimente les machines.</p>`;
   for(const lvl of PARCOURS){
     const done=lvl.mods.filter(m=>S.lessons[m.id]).length;
     h+=`<h2>${lvl.name} <span class="badge ${lvl.color}">${done}/${lvl.mods.length}</span></h2>`;
@@ -252,45 +298,193 @@ document.addEventListener("click",e=>{
   S.lessons[id]=true;addXP(x);renderParcours();
 });
 
-/* ================= TERMINAL : 12 CHALLENGES ================= */
-const LABS=[
- {id:"b64",tier:1,t:"Challenge 01 · Message encodé",x:20,brief:"Un fichier intercepté contient du Base64. Décode-le et soumet le flag : K1NG{mot-decode}.",
-  term:`root@k1ngsec:~# cat intercepte.txt
-Y3liZXJhdHRhcXVl`,
-  hint:"echo Y3liZXJhdHRhcXVl | base64 -d, ou CyberChef",ans:"cyberattaque"},
- {id:"cesar",tier:1,t:"Challenge 02 · Le chiffre du roi",x:20,brief:"Chiffre de César, décalage 13 (ROT13). Déchiffre et soumets le flag.",
-  term:`root@k1ngsec:~# cat note.txt
-PNRFNE`,
-  hint:"P→C, N→A, R→E, F→S, N→A, E→R",ans:"caesar"},
- {id:"passrob",tier:1,t:"Challenge 03 · La forteresse",x:25,brief:"Fabrique un mot de passe de 12+ caractères avec majuscules, minuscules, chiffres et symboles. Le forteresse-jauge le note en direct. (Rien n'est envoyé nulle part.)",special:"passrob",hint:"3 mots au hasard collés + chiffres + symbole"},
- {id:"hashid",tier:2,t:"Challenge 04 · L'identité du hash",x:30,brief:"Ce hash provient d'une vieille base : 5f4dcc3b5aa765d61d8327deb882cf99. Quel algorithme l'a produit ?",
-  hint:"32 caractères hexadécimaux… et il est célèbre : c'est celui de password",ans:"md5"},
- {id:"sqli",tier:2,t:"Challenge 05 · La porte blindée",x:35,brief:"Le portail ci-dessous colle ta saisie dans : SELECT * FROM users WHERE user='$u' AND pass='$p'. Connecte-toi sans mot de passe et soumet ton payload comme flag.",special:"sqli",
-  hint:"Une quote qui ferme la chaîne + OR 1=1"},
- {id:"xss",tier:2,t:"Challenge 06 · Le miroir",x:35,brief:"Le moteur de recherche ci-dessous réaffiche ta saisie sans l'échapper. Déclenche une alerte JavaScript et soumets ton payload.",special:"xss",
-  hint:"<script>alert(1)</script> ou <img src=x onerror=alert(1)>"},
- {id:"logs",tier:2,t:"Challenge 07 · L'intrus",x:35,brief:"Des logs SSH de serveur. Une machine tente une attaque par force brute. Le flag : son IP.",
-  term:`Nov 28 03:12:01 srv sshd[2041]: Failed password for root from 192.168.1.12 port 51022
+/* ================= MACHINES (façon TryHackMe) ================= */
+const MACHINES=[
+ {id:"casino",n:"Machine 01 · Casino Royale",tier:1,os:"🐧 Linux",ip:"10.10.10.101",diff:"Très facile",
+  brief:"Ton premier terrain de jeu. Un serveur compromis t'est prêté (autorisé). Explore son système de fichiers avec les commandes du shell ci-dessous : certains fichiers ne se montrent qu'aux curieux (ls -a). Le flag se soumet avec submit K1NG{...}.",
+  banner:`Connecté : root@casino-royale (10.10.10.101)
+Dernière connexion : hier depuis 10.10.10.9
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "readme.txt":"Bienvenue sur la machine d'entraînement K1NGSEC.\nExplore avec ls, lis avec cat.\nLes vrais admins cachent toujours quelque chose.",
+   "notes.txt":"TODO: changer le mot de passe root\nTODO: supprimer le fichier planqué a la racine\nTODO: arreter de noter les flags en clair",
+   ".flag":"K1NG{j4ckp0t}"
+  },
+  ans:"j4ckp0t",
+  hints:["Connecte-toi et tape ls : tu ne vois que 2 fichiers ? Essaie ls -a.","cat .flag te donne le flag directement.","Le flag est K1NG{j4ckp0t} — soumet : submit K1NG{j4ckp0t}"]},
+ {id:"bureau",n:"Machine 02 · Le Bureau",tier:1,os:"🐧 Linux",ip:"10.10.10.102",diff:"Facile",
+  brief:"Ingénierie sociale : tu as récupéré le disque du partage du bureau. Lis les fichiers, devine qui naftait quoi, et déduis le mot de passe administrateur. Soumet le flag au format submit K1NG{motdepasse}.",
+  banner:`Connecté : root@bureau (10.10.10.102)
+Partage réseau monté : /srv/partage
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "equipe.csv":"nom;role;anniversaire\nmarge;comptable;14/03\nkevin;dev;02/11\nsteph;directeur;21/07",
+   "politique_mdp.txt":"Règle du bureau (très mauvaise) : mot de passe = prenom + annee de naissance de la direction",
+   "orga.txt":"Direction : Steph. Tout le monde le sait.",
+   ".flag":"Le mdp admin est donc prenom + annee → K1NG{steph1985}"
+  },
+  ans:"steph1985",
+  hints:["Lis politique_mdp.txt : la règle du bureau définit le format.","Qui est le directeur ? Quel est son anniversaire ? Hmm, il manque l'année… regarde equipe.csv puis cat le fichier caché avec ls -a.","Le flag est K1NG{steph1985}."]},
+ {id:"web01",n:"Machine 03 · Web-01",tier:2,os:"🌐 Apache 2.4",ip:"10.10.10.103",diff:"Facile",
+  brief:"Serveur web autorisé pour l'audit. Les logs d'accès ont capturé une tentative d'extraction de base de données. Analyse le journal et retrouve le flag que l'attaquant a exfiltré. Soumets-le.",
+  banner:`Connecté : root@web01 (10.10.10.103)
+Service : Apache 2.4.54 (port 80)
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "readme.txt":"Audit autorisé du 28/11. Les logs d'accès sont dans access.log",
+   "access.log":"10.10.10.7 - GET /index.html 200\n10.10.10.7 - GET /login.php 200\n10.10.10.7 - POST /login.php (user=admin' OR 1=1--) 200  ← injection SQL\n10.10.10.7 - GET /search.php?q=' UNION SELECT flag FROM secrets-- 200\n10.10.10.7 - GET /search.php?q=RESULT:K1NG{un10n_3xtr4ct} 200  ← exfiltration"
+  },
+  ans:"un10n_3xtr4ct",
+  hints:["grep le fichier access.log pour UNION, c'est une attaque UNION SELECT.","La ligne RESULT: montre ce que l'attaquant a récupéré.","Le flag est K1NG{un10n_3xtr4ct}."]},
+ {id:"labo",n:"Machine 04 · Le Labo JWT",tier:2,os:"🌐 Node/Express",ip:"10.10.10.104",diff:"Moyen",
+  brief:"Une application utilise des JWT pour l'authentification. Un token de test est posé sur la machine. Décode sa partie payload (Base64) : un champ secret contient le flag. (Sur une vraie cible, modifier un JWT sans la clé signature ne marche pas — ici c'est l'exercice.)",
+  banner:`Connecté : root@labo (10.10.10.104)
+Service : API Node/Express (port 3000)
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "token.txt":"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIiwic2VjcmV0IjoiSzFOR3tqd3RfcHdufSJ9.c0FLQkVfRkxBRw",
+   "readme.txt":"Un JWT = header.payload.signature (chaque segment en Base64).\nDécode le payload : echo SEGMENT | base64 -d"
+  },
+  ans:"jwt_pwn",
+  hints:["Prends le 2e segment (entre les deux points) et décode-le en Base64.","Le JSON décodé contient un champ secret.","Le flag est K1NG{jwt_pwn}."]},
+ {id:"forensic",n:"Machine 05 · Crime Scene",tier:3,os:"🔍 Forensics",ip:"10.10.10.105",diff:"Moyen",
+  brief:"Un serveur a subi une attaque par force brute réussie. Analyse auth.log : trouve l'IP de l'attaquant ET le compte compromis. Le flag est le compte qui a fini par ACCEPTED (succès).",
+  banner:`Connecté : root@forensics (10.10.10.105)
+Analyse de /var/log/auth.log
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "auth.log":"Nov 28 01:02:01 srv sshd[900]: Failed password for admin from 192.168.13.66 port 40001\nNov 28 01:02:03 srv sshd[901]: Failed password for admin from 192.168.13.66 port 40011\nNov 28 01:02:05 srv sshd[902]: Failed password for root from 192.168.13.66 port 40021\nNov 28 01:02:07 srv sshd[903]: Failed password for admin from 192.168.13.66 port 40031\nNov 28 01:02:09 srv sshd[904]: Failed password for backup from 192.168.13.66 port 40041\nNov 28 01:02:11 srv sshd[905]: Failed password for backup from 192.168.13.66 port 40051\nNov 28 01:02:14 srv sshd[906]: ACCEPTED password for backup from 192.168.13.66 port 40061\nNov 28 01:05:00 srv sshd[910]: Failed password for paul from 51.15.2.9 port 55001",
+   "readme.txt":"Une seule IP a échoué de nombreuses fois puis a réussi. grep ACCEPTED auth.log"
+  },
+  ans:"backup",
+  hints:["Repère l'IP qui échoue en rafale : plusieurs comptes testés.","grep ACCEPTED dans auth.log montre la connexion réussie.","Le compte compromis est backup → submit K1NG{backup}."]},
+ {id:"bastion",n:"Machine 06 · Le Bastion",tier:4,os:"🐧 Linux durci",ip:"10.10.10.106",diff:"Difficile",
+  brief:"Le boss final du quartier : un serveur durci. Scanne-le avec nmap (commande du shell), identifie le service non standard, lis sa configuration et récupère le flag.",
+  banner:`Connecté : root@bastion (10.10.10.106)
+Mission : audit complet du bastion (autorisation signée OK)
+Tape "help" pour la liste des commandes.`,
+  fs:{
+   "readme.txt":"Un service tourne sur un port non standard. nmap 10.10.10.106 révélera tout.",
+   "auth.yml":"admin_login: gardien\nmdp_hash: $6$sel$9xY…(bcrypt, bonne pratique)"
+  },
+  ans:"b4st10n",
+  hints:["Tape nmap 10.10.10.106 : un port inhabituel apparaît.","cat la config du service sur ce port (le shell te dira où).","Le flag est K1NG{b4st10n}."]},
+];
+function machineFS(m){return m.fs;}
+function renderMachines(){
+  let h=`<h1>🖥️ Machines à piller</h1><p class="sub">6 machines simulées, chacune avec son propre terminal. Les commandes marchent vraiment : help, ls, ls -a, cat fichier, nmap, submit K1NG{flag}. Chaque indice consulté coûte 10 XP.</p>`;
+  for(const m of MACHINES){
+    const d=!!S.flags[m.id];
+    h+=`<div class="machine" id="mach-${m.id}">
+      <div class="head">${m.os} <b>${m.n}</b><span class="badge t${m.tier}">${m.diff}</span><span class="badge mono">${m.ip}</span>${d?'<span class="done">✅ Pillée</span>':''}</div>
+      <div class="body">
+        <p style="font-size:.9rem">${m.brief}</p>
+        <div class="twrap" style="margin-top:.7rem">
+          <div class="tbar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="ttitle mono">${m.ip} — k1ngsec shell</span></div>
+          <div class="term mono" id="out-${m.id}"></div>
+          <div style="display:flex;gap:.5rem;margin-top:.5rem"><input type="text" class="mono" id="cmd-${m.id}" placeholder="help" autocomplete="off"><button class="btn" data-run="${m.id}">Entrée</button>
+          <button class="btn ghost" data-mhint="${m.id}">💡 Indice</button></div>
+          <div class="hint mono" id="mh-${m.id}" style="color:var(--gold);font-size:.8rem;margin-top:.4rem;display:none"></div>
+          <div class="flagbox mono" id="mflag-${m.id}"></div>
+        </div>
+      </div>
+    </div>`;
+  }
+  document.getElementById("p-machines").innerHTML=h;
+  for(const m of MACHINES){
+    const out=document.getElementById("out-"+m.id);
+    out.innerHTML=`<span class="sys">${m.banner.replace(/</g,"&lt;")}</span>`;
+    document.getElementById("cmd-"+m.id).addEventListener("keydown",e=>{if(e.key==="Enter")runCmd(m.id);});
+    if(S.flags[m.id]){
+      out.innerHTML+=`\n<span class="p">[✓] Machine déjà pillée. GG.</span>`;
+    }
+  }
+}
+function mprint(id,html){
+  const out=document.getElementById("out-"+id);
+  out.innerHTML+="\n"+html;
+  out.scrollTop=out.scrollHeight;
+}
+function winMachine(m,val){
+  if(!S.flags[m.id]){S.flags[m.id]=true;addXP(30+m.tier*15);}
+  const fb=document.getElementById("mflag-"+m.id);
+  fb.innerHTML=`🎉 FLAG CAPTURÉ : ${val} · machine pillée !`;
+  fb.classList.add("show");
+}
+function runCmd(id){
+  const m=MACHINES.find(x=>x.id===id);
+  const inp=document.getElementById("cmd-"+id);
+  const c=inp.value.trim();if(!c)return;
+  inp.value="";
+  mprint(id,`<span class="p">root@${id}:~#</span> ${c.replace(/</g,"&lt;")}`);
+  const parts=c.split(/\s+/);
+  const cmd=parts[0].toLowerCase();
+  const arg=parts.slice(1).join(" ");
+  if(cmd==="help"){
+    mprint(id,`Commandes : ls, ls -a, cat <fichier>, nmap <ip>, submit K1NG{flag}, whoami, clear, help`);
+  }else if(cmd==="clear"){
+    document.getElementById("out-"+id).innerHTML=`<span class="sys">${m.banner.replace(/</g,"&lt;")}</span>`;
+  }else if(cmd==="whoami"){mprint(id,"root (trop facile, non ?)");}
+  else if(cmd==="ls"){
+    const all=parts.includes("-a");
+    const files=Object.keys(machineFS(m)).filter(f=>all||!f.startsWith("."));
+    mprint(id,files.map(f=>f.startsWith(".")?`<span class="warn">${f}</span>`:f).join("  "));
+  }else if(cmd==="cat"){
+    const f=machineFS(m)[arg];
+    mprint(id,f?`<span class="sys">${f.replace(/</g,"&lt;")}</span>`:`cat: ${arg.replace(/</g,"&lt;")}: Aucun fichier (essaie ls -a pour les cachés)`);
+  }else if(cmd==="nmap"){
+    if(id==="bastion"&&arg.includes("10.10.10.106")){
+      mprint(id,`PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.2
+80/tcp   open  http    nginx
+8080/tcp open  http    Express (admin panel)
+→ cat auth.yml puis cherche la conf du panel : cat panel.conf`);
+      m.fs["panel.conf"]="panel.conf (port 8080) :\nmode: production\nsecret_flag: K1NG{b4st10n}";
+    }else if(id==="bastion"){mprint(id,`Usage : nmap 10.10.10.106`);}
+    else{mprint(id,`nmap : cette machine n'est pas la cible du scan (voir readme.txt).`);}
+  }else if(cmd==="submit"){
+    const v=norm(arg);
+    if(v===m.ans){winMachine(m,arg);}
+    else mprint(id,`<span style="color:var(--red)">✗ Flag refusé : ${arg.replace(/</g,"&lt;")}</span>`);
+  }else{
+    mprint(id,`${cmd} : commande inconnue. Tape help.`);
+  }
+}
+document.addEventListener("click",e=>{
+  const r=e.target.closest("[data-run]");if(r){runCmd(r.dataset.run);return;}
+  const mh=e.target.closest("[data-mhint]");if(mh){
+    const m=MACHINES.find(x=>x.id===mh.dataset.mhint);
+    const box=document.getElementById("mh-"+m.id);
+    const i=box.dataset.i?+box.dataset.i:0;
+    if(i<m.hints.length){
+      const cost=i===0?0:10;
+      if(cost>0&&!spendXP(cost)){box.style.display="block";box.innerHTML="XP insuffisant pour un indice (10 XP). Continue d'explorer !";return;}
+      box.style.display="block";
+      box.innerHTML=`💡 ${m.hints[i]}${cost?` <span style="color:var(--dim)">(-10 XP)</span>`:""}`;
+      box.dataset.i=i+1;
+    }else{box.innerHTML="💡 Plus d'indices ! Tu peux le faire, commandant.";}
+  }
+});
+
+/* ================= MICRO-CHALLENGES ================= */
+const MICRO=[
+ {id:"b64",tier:1,t:"01 · Message encodé",x:20,term:`root@k1ngsec:~# cat intercepte.txt
+SzFOR3tqNGNrcDB0fQ==`,hint:"base64 -d, ou CyberChef. Le décodé est déjà au format flag.",ans:"j4ckp0t"},
+ {id:"cesar",tier:1,t:"02 · Le chiffre du roi",x:20,term:`root@k1ngsec:~# cat note.txt
+PNRFNE`,hint:"ROT13 : chaque lettre est décalée de 13. P→C, N→A, R→E, F→S, N→A, E→R. Le mot déchiffré est le nom de ce chiffre.",ans:"caesar"},
+ {id:"hashid",tier:2,t:"03 · L'identité du hash",x:30,term:`root@k1ngsec:~# cat db_leak.txt
+5f4dcc3b5aa765d61d8327deb882cf99`,hint:"32 hexa = un algo mort-né. Et ce hash est LE plus célèbre du monde : c'est celui de password. Réponds : K1NG{md5}",ans:"md5"},
+ {id:"logs",tier:2,t:"04 · L'intrus",x:30,term:`Nov 28 03:12:01 srv sshd[2041]: Failed password for root from 192.168.1.12 port 51022
 Nov 28 03:12:03 srv sshd[2042]: Failed password for admin from 192.168.1.45 port 60110
 Nov 28 03:12:04 srv sshd[2043]: Failed password for admin from 192.168.1.45 port 60114
-Nov 28 03:12:06 srv sshd[2044]: Accepted password for paul from 10.0.0.7 port 44021
+Nov 28 03:12:06 srv sshd[2044]: ACCEPTED password for paul from 10.0.0.7 port 44021
 Nov 28 03:12:07 srv sshd[2045]: Failed password for root from 192.168.1.45 port 60119
-Nov 28 03:12:09 srv sshd[2046]: Failed password for root from 192.168.1.45 port 60125`,
-  hint:"Un seul IP échoue plusieurs fois, sur plusieurs comptes",ans:"192.168.1.45"},
- {id:"nmap",tier:3,t:"Challenge 08 · La cartographie",x:40,brief:"Autorisation écrite pour auditer 10.0.0.5. Dans le simulateur, trouve la commande nmap qui identifie les services ET leurs versions.",special:"nmap",hint:"nmap -sV <cible>"},
- {id:"jwt",tier:3,t:"Challenge 09 · Le badge falsifié",x:40,brief:"Voici un token JWT (segment payload encodé en Base64). Décode-le : quel rôle devrais-tu te mettre pour devenir administrateur ?",
-  term:`root@k1ngsec:~# echo $TOKEN | cut -d. -f2
-eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIn0`,
-  hint:"Décode ce Base64 : le JSON contient sub et role. Le rôle à prendre est évident.",ans:"admin"},
- {id:"phish",tier:3,t:"Challenge 10 · L'appât",x:40,brief:"Trois emails dans ta boîte. Un seul est un phishing : son expéditeur est le flag. Regarde les domaines de très près.",
-  term:`1) De : newsletter@amazon.fr       — « Vos commandes ont été expédiées »
-2) De : support@banque-securite.com — « Urgent : votre compte sera suspendu, cliquez ici »
-3) De : no-reply@github.com         — « Nouvelle connexion détectée »`,
-  hint:"L'urgence + un domaine qui imite une banque mais n'en est pas une",ans:"banque-securite.com"},
- {id:"wifi",tier:4,t:"Challenge 11 · L'onde capturée",x:45,brief:"Tu as l'autorisation du propriétaire de tester son propre réseau Wi-Fi WPA2. Quel suite d'outils (un seul nom) capture et craque le handshake ?",
-  hint:"La suite aircrack : le nom de l'outil final est attendu",ans:"aircrack-ng"},
- {id:"final",tier:4,t:"Challenge 12 · Le rapport du roi",x:50,brief:"Injection SQL critique (CVSS 9.8) trouvée chez un client. Un rapport pro contient 4 éléments : vulnérabilité, criticité, PoC et… ? Un seul mot attendu : r…",
-  hint:"Le client doit savoir COMMENT corriger",accept:a=>/rem(e|é)diation|remedier|corriger|fix/i.test(a),ans:"remédiation"},
+Nov 28 03:12:09 srv sshd[2046]: Failed password for root from 192.168.1.45 port 60125`,hint:"Un seul IP échoue plusieurs fois sur plusieurs comptes. Flag = IP.",ans:"192.168.1.45"},
+ {id:"jwt",tier:3,t:"05 · Le badge falsifié",x:40,term:`root@k1ngsec:~# echo $TOKEN | cut -d. -f2
+eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIn0`,hint:"Décode ce Base64 : le JSON contient sub et role. Quel rôle te rendrait admin ? (réponds juste le rôle)",ans:"admin"},
+ {id:"phish",tier:3,t:"06 · L'appât",x:40,term:`1) De : newsletter@amazon.fr       — « Vos commandes ont été expédiées »
+2) De : support@banque-securite.com — « URGENT : votre compte sera suspendu, cliquez ici »
+3) De : no-reply@github.com         — « Nouvelle connexion détectée »`,hint:"L'urgence + un domaine qui imite une banque. Flag = le domaine frauduleux.",ans:"banque-securite.com"},
 ];
 function norm(a){
   let v=(a||"").trim().toLowerCase();
@@ -298,157 +492,66 @@ function norm(a){
   if(v.endsWith("}"))v=v.slice(0,-1);
   return v;
 }
-function renderTerminal(){
-  let h=`<h1>💻 Terminal de challenges</h1><p class="sub">12 flags à capturer, du plus simple au niveau pro. Format de réponse : <span class="mono">K1NG{reponse}</span> (les accolades sont optionnelles).</p>`;
-  for(const lab of LABS){
-    const d=!!S.labs[lab.id];
+function renderMicro(){
+  let h=`<h1>⚡ Micro-challenges</h1><p class="sub">6 sprints rapides sans machine : lis, réfléchis, soumets. Format : <span class="mono">K1NG{reponse}</span>.</p>`;
+  for(const lab of MICRO){
+    const d=!!S.flags["m-"+lab.id];
     h+=`<div class="card" id="lab-${lab.id}">
-      <div class="lvl-h"><b>${lab.t}</b><span class="badge t${lab.tier}">+${lab.x} XP</span>${d?'<span class="done">✅ Flag capturé</span>':''}</div>
-      <p style="margin:.5rem 0">${lab.brief}</p>`;
-    if(lab.term)h+=`<div class="term mono">${lab.term}</div>`;
+      <div class="lvl-h"><b>${lab.t}</b><span class="badge t${lab.tier}">+${lab.x} XP</span>${d?'<span class="done">✅ Résolu</span>':''}</div>
+      <div class="term mono" style="margin:.5rem 0">${lab.term}</div>`;
     if(d){h+=`</div>`;continue;}
-    h+=`<div style="margin-top:.6rem;display:flex;gap:.5rem;flex-wrap:wrap">
+    h+=`<div style="display:flex;gap:.5rem;flex-wrap:wrap">
       <input type="text" id="in-${lab.id}" placeholder="K1NG{reponse}">
-      <button class="btn" data-check="${lab.id}">Valider</button>
-      <button class="btn ghost" data-hint="${lab.id}">💡 Indice</button></div>
-      <div class="err mono" id="err-${lab.id}">✗ Raté. Le roi réessaie. (Un indice peut aider…)</div>
-      <div class="hint mono" id="hint-${lab.id}" style="color:var(--gold);font-size:.8rem;margin-top:.4rem;display:none">${lab.hint||""}</div>
-      <div class="flag mono" id="flag-${lab.id}">🎉 FLAG CAPTURÉ ! +${lab.x} XP${lab.ans?` · ${lab.ans}`:""}</div>
+      <button class="btn" data-mcheck="${lab.id}">Valider</button>
+      <button class="btn ghost" data-mchint="${lab.id}">💡 Indice</button></div>
+      <div class="err mono" id="err-${lab.id}">✗ Raté. Le roi réessaie.</div>
+      <div class="hint mono" id="hint-${lab.id}" style="color:var(--gold);font-size:.8rem;margin-top:.4rem;display:none">${lab.hint}</div>
+      <div class="flagbox mono" id="flag-${lab.id}"></div>
     </div>`;
   }
-  document.getElementById("p-terminal").innerHTML=h;
-  installSims();
+  document.getElementById("p-micro").innerHTML=h;
 }
-function checkLab(id){
-  const lab=LABS.find(l=>l.id===id);
+function checkMicro(id){
+  const lab=MICRO.find(l=>l.id===id);
   const input=document.getElementById("in-"+id);
   const val=(input?input.value:"").trim();
-  let ok=false;
-  if(lab.id==="passrob"){ok=passScore(val).score>=4;if(ok)document.getElementById("flag-"+id).innerHTML="🎉 Forteresse validée ! "+passScore(val).label+" · +"+lab.x+" XP";}
-  else if(lab.id==="sqli"){ok=/"?'?["' ]*OR["' ]*1["' ]*=[ \t]*1/i.test(val)||val.includes("'")&&/or[\s']*1/i.test(val);}
-  else if(lab.id==="xss"){ok=val.includes("<")&&/alert[\s(]/i.test(val);}
-  else if(lab.id==="nmap"){ok=/nmap/i.test(val)&&/(-sV|--version)/i.test(val)&&val.includes("10.0.0.5");}
-  else if(lab.ans){ok=norm(val)===norm(lab.ans);}
-  else if(lab.accept){ok=lab.accept(val);}
-  if(ok){
-    if(!S.labs[id]){S.labs[id]=true;addXP(lab.x);}
+  if(norm(val)===norm(lab.ans)){
+    if(!S.flags["m-"+lab.id]){S.flags["m-"+lab.id]=true;addXP(lab.x);}
     document.getElementById("err-"+id).style.display="none";
-    document.getElementById("flag-"+id).classList.add("show");
-    if(input){input.disabled=true;const b=document.querySelector("#lab-"+id+" [data-check]");if(b)b.disabled=true;}
+    const fb=document.getElementById("flag-"+id);
+    fb.innerHTML=`🎉 FLAG CAPTURÉ : K1NG{${lab.ans}}`;
+    fb.classList.add("show");
+    if(input){input.disabled=true;document.querySelector("#lab-"+id+" [data-mcheck]").disabled=true;}
   }else{
     document.getElementById("err-"+id).style.display="block";
   }
 }
 document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-check]");if(c){checkLab(c.dataset.check);return;}
-  const hi=e.target.closest("[data-hint]");if(hi){document.getElementById("hint-"+hi.dataset.hint).style.display="block";}
+  const c=e.target.closest("[data-mcheck]");if(c){checkMicro(c.dataset.mcheck);return;}
+  const hi=e.target.closest("[data-mchint]");if(hi){document.getElementById("hint-"+hi.dataset.mchint).style.display="block";}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&e.target.matches('input[id^="in-"]')){
-    checkLab(e.target.id.slice(3));
-  }
+  if(e.key==="Enter"&&e.target.matches('input[id^="in-"]'))checkMicro(e.target.id.slice(3));
 });
-function passScore(p){
-  let sc=0;
-  if(p.length>=12)sc++;else if(p.length>=8)sc+=0.5;
-  if(/[A-Z]/.test(p)&&/[a-z]/.test(p))sc++;
-  if(/[0-9]/.test(p))sc++;
-  if(/[^A-Za-z0-9]/.test(p))sc++;
-  if(p.length>=16)sc++;
-  return{score:sc,label:sc>=5?"Excellent 🔐":sc>=4?"Solide ✅":sc>=2?"Faible ⚠️":"Très faible ❌"};
-}
-/* Simulateurs embarqués (portail SQLi, recherche XSS, terminal nmap) */
-function installSims(){
-  const s=document.getElementById("lab-sqli");
-  if(s&&!s.querySelector(".sim")){
-    const d=document.createElement("div");d.className="sim";d.style.marginTop=".6rem";
-    d.innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--bg2)">
-      <b>🔒 Portail de connexion (simulation)</b>
-      <div style="margin-top:.5rem"><input type="text" id="sim-u" placeholder="Utilisateur"></div>
-      <div style="margin-top:.5rem"><input type="password" id="sim-p" placeholder="Mot de passe"></div>
-      <button class="btn" style="margin-top:.6rem" id="sim-btn">Se connecter</button>
-      <div class="mono" id="sim-out" style="margin-top:.5rem;color:var(--dim);font-size:.8rem">En attente…</div></div>`;
-    s.querySelector("input").before(d);
-    d.querySelector("#sim-btn").onclick=()=>{
-      const u=d.querySelector("#sim-u").value,p=d.querySelector("#sim-p").value;
-      const q=`SELECT * FROM users WHERE user='${u}' AND pass='${p}'`;
-      const vuln=u.includes("'")&&/or[\s']*1/i.test(u);
-      d.querySelector("#sim-out").innerHTML="Requête : <span style='color:var(--cyan)'>"+q.replace(/</g,"&lt;")+"</span><br>"+
-        (vuln?"✅ <span style='color:var(--green)'>Connexion ! Toute la table est revenue — copie ton payload dans le champ du challenge.</span>"
-        :u&&p?"❌ Utilisateur ou mot de passe incorrect.":"Champs vides.");
-    };
-  }
-  const x=document.getElementById("lab-xss");
-  if(x&&!x.querySelector(".sim")){
-    const d=document.createElement("div");d.className="sim";d.style.marginTop=".6rem";
-    d.innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:1rem;background:var(--bg2)">
-      <b>🔎 Recherche (non échappée !)</b>
-      <div style="margin-top:.5rem;display:flex;gap:.5rem"><input type="text" id="xs-q" placeholder="Rechercher…"><button class="btn" id="xs-btn">Go</button></div>
-      <div id="xs-res" style="margin-top:.6rem;font-size:.85rem">Aucun résultat.</div></div>`;
-    x.querySelector("input").before(d);
-    d.querySelector("#xs-btn").onclick=()=>{
-      const q=d.querySelector("#xs-q").value;
-      d.querySelector("#xs-res").innerHTML="Résultats pour : "+q;
-      if(q.includes("<")&&/alert[\s(]/i.test(q)){
-        d.querySelector("#xs-res").innerHTML+="<div style='color:var(--green);margin-top:.3rem'>⚡ Payload exécuté ! Copie-le dans le champ du challenge.</div>";
-      }
-    };
-  }
-  const n=document.getElementById("lab-nmap");
-  if(n&&!n.querySelector(".sim")){
-    const d=document.createElement("div");d.className="sim";d.style.marginTop=".6rem";
-    d.innerHTML=`<div class="term mono" style="min-height:110px" id="nm-out"><span class="p">root@kali:~#</span> <span style="color:var(--dim)">tape ta commande puis Entrée</span></div>
-      <div style="display:flex;gap:.5rem;margin-top:.5rem"><input type="text" class="mono" id="nm-in" placeholder="nmap …"><button class="btn" id="nm-btn">Entrée</button></div>`;
-    n.querySelector("input").before(d);
-    const run=()=>{
-      const c=d.querySelector("#nm-in").value.trim();if(!c)return;
-      const out=d.querySelector("#nm-out");
-      let res="";
-      if(/^nmap/i.test(c)&&c.includes("10.0.0.5")&&/(-sV|--version)/i.test(c)){
-        res=`Starting Nmap 7.94 ( https://nmap.org )
-PORT    STATE SERVICE VERSION
-22/tcp  open  ssh     OpenSSH 8.9p1
-80/tcp  open  http    Apache 2.4.54
-443/tcp open  https   Apache 2.4.54
-Nmap done: 1 IP address (1 host up) scanned`;
-      }else if(/^nmap/i.test(c)&&c.includes("10.0.0.5")){
-        res=`PORT    STATE SERVICE
-22/tcp  open  ssh
-80/tcp  open  http
-443/tcp open  https
-(Indice : -sV détecte les versions)`;
-      }else{res="Commande invalide ou cible hors périmètre. (On ne scanne QUE 10.0.0.5, autorisé.)";}
-      out.innerHTML+=`
-<span class="p">root@kali:~#</span> ${c.replace(/</g,"&lt;")}
-${res.replace(/</g,"&lt;")}`;
-      d.querySelector("#nm-in").value="";
-      if(/^nmap/i.test(c)&&c.includes("10.0.0.5")&&/(-sV|--version)/i.test(c)){
-        const inp=n.querySelector("input");inp.value="nmap -sV 10.0.0.5";checkLab("nmap");
-      }
-    };
-    d.querySelector("#nm-btn").onclick=run;
-    d.querySelector("#nm-in").addEventListener("keydown",e=>{if(e.key==="Enter")run();});
-  }
-}
 
-/* ================= ARÈNE (CTF express) ================= */
+/* ================= ARÈNE ================= */
 const BOTS=[["Gh0st_47",420],["N0vA",380],["R00tLox",350],["ByteQueen",310],["Sh4d0w",280]];
 const CTF=[
  {q:"Que fait un serveur qui répond 401 ?",a:["Il plante","Il exige une authentification","Il redirige"],c:1},
  {q:"Le chiffrement AES est…",a:["Asymétrique","Symétrique","Un hash"],c:1},
  {q:"Le port 22 héberge…",a:["HTTP","SSH","FTP"],c:1},
- {q:"Un cookie doit avoir…",a:["HttpOnly + Secure","Autocomplete=on","30 jours de durée"],c:0},
+ {q:"Un cookie de session doit avoir…",a:["HttpOnly + Secure","Autocomplete=on","30 jours de durée"],c:0},
  {q:"DVWA sert à…",a:["S'entraîner légalement","Espionner","Miner"],c:0},
  {q:"La première phase d'un pentest est…",a:["L'exploitation","La reconnaissance","Le rapport"],c:1},
- {q:"Base64 décodé en un clic signifie…",a:["C'est du chiffrement fort","C'est un simple encodage","C'est un hash"],c:1},
+ {q:"Base64 décodable en un clic signifie…",a:["C'est du chiffrement fort","C'est un simple encodage","C'est un hash"],c:1},
  {q:"Qui peut autoriser un test d'intrusion ?",a:["N'importe qui","Le propriétaire, par écrit","Le bot JARVIS"],c:1},
 ];
 let ctfState=null,ctfTimer=null;
 function renderArene(){
   const best=S.arene;
-  let lb=BOTS.map(b=>`<div class="lb"><span>${b[0]}</span><span class="pts">${b[1]} pts</span></div>`).join("");
+  const lb=BOTS.map(b=>`<div class="lb"><span>${b[0]}</span><span class="pts">${b[1]} pts</span></div>`).join("");
   document.getElementById("p-arene").innerHTML=`<h1>🏆 Arène — CTF Express</h1>
-  <p class="sub">8 questions, 60 secondes, contre les fantômes du classement. Chaque bonne réponse : 50 pts + bonus de vitesse.</p>
+  <p class="sub">8 questions, 60 secondes, contre les fantômes du classement. Bonne réponse : 50 pts + bonus de vitesse.</p>
   <div class="grid"><div class="card"><div class="timer" id="ctf-timer">60</div>
     <div id="ctf-zone" style="margin-top:.6rem"><button class="btn gold" id="ctf-start">Lancer la manche</button>
     ${best?`<p class="sub" style="margin-top:.5rem">Ton record : <b style="color:var(--gold)">${best} pts</b></p>`:""}</div></div>
@@ -458,11 +561,12 @@ function renderArene(){
 }
 function startCTF(){
   ctfState={i:0,score:0,t:60};
-  const zone=document.getElementById("ctf-zone");
   clearInterval(ctfTimer);
   ctfTimer=setInterval(()=>{
     ctfState.t--;
-    document.getElementById("ctf-timer").textContent=ctfState.t;
+    const el=document.getElementById("ctf-timer");
+    if(!el){clearInterval(ctfTimer);return;}
+    el.textContent=ctfState.t;
     if(ctfState.t<=0)endCTF();
   },1000);
   showCTF();
@@ -485,7 +589,7 @@ function showCTF(){
 function endCTF(){
   clearInterval(ctfTimer);
   const sc=ctfState.score;
-  if(sc>S.arene){S.arene=sc;}
+  if(sc>S.arene)S.arene=sc;
   save();
   const xp=sc>=200?60:sc>=100?30:10;
   if(sc>0)addXP(xp);
@@ -498,27 +602,31 @@ function endCTF(){
 const SKILLS=[
  {k:["nmap","scan","port"],t:"Scan de services (nmap)",script:`#!/bin/bash
 # Scan éthique : UNIQUEMENT sur des cibles autorisées
-CIBLE="10.0.0.5"
+CIBLE="10.10.10.101"
 nmap -sV -T4 --top-ports 1000 "$CIBLE" -oN rapport_scan.txt
 echo "Rapport : rapport_scan.txt"`},
  {k:["base64","decoder","encode"],t:"Décodage Base64",script:`#!/bin/bash
-echo "Y3liZXJhdHRhcXVl" | base64 -d
+echo "SzFOR3tqNGNrcDB0fQ==" | base64 -d ; echo
 # vers un fichier :
-echo "Y3liZXJhdHRhcXVl" | base64 -d > decode.txt`},
- {k:["mot de passe","password","generer","génére"],t:"Générateur de mot de passe solide",script:`#!/bin/bash
-# 20 caractères, tous symboles
-head -c 32 /dev/urandom | base64 | tr -d "\\n\\r" | head -c 20 ; echo
+echo "SzFOR3tqNGNrcDB0fQ==" | base64 -d > decode.txt`},
+ {k:["mot de passe","password","generer","genere"],t:"Générateur de mot de passe solide",script:`#!/bin/bash
+# 20 caractères, symboles inclus
+head -c 32 /dev/urandom | base64 | tr -d '[:space:]' | head -c 20 ; echo
 # ou une passphrase de 4 mots (diceware) :
-shuf -n 4 /usr/share/dict/words | tr "\\n" "-" ; echo`},
- {k:["log","auth.log","intrusion"],t:"Détection de force brute dans les logs",script:`#!/bin/bash
+shuf -n 4 /usr/share/dict/words | paste -sd- ; echo`},
+ {k:["log","auth.log","intrusion","force brute"],t:"Détection de force brute dans les logs",script:`#!/bin/bash
 # Top 10 des IP qui échouent le plus (auth.log)
-grep "Failed password" /var/log/auth.log | grep -oE "[0-9]+(\\.[0-9]+){3}" | sort | uniq -c | sort -rn | head -10`},
- {k:["md5","sha256","hash"],t:"Identifier et comparer des hash",script:`# Identifier : la longueur oriente (32=md5, 64=sha256)
+grep "Failed password" /var/log/auth.log | grep -oE "[0-9]+([.][0-9]+){3}" | sort | uniq -c | sort -rn | head -10`},
+ {k:["md5","sha256","hash"],t:"Identifier et comparer des hash",script:`# Longueur : 32 = md5 (mort), 64 = sha256, 60 = bcrypt
 echo -n "mot" | md5sum
 echo -n "mot" | sha256sum
-# Comparer une liste contre un hash cible :
+# Chercher un hash cible dans une liste de hash trouvés :
 while read h; do [ "$h" = "5f4dcc3b5aa765d61d8327deb882cf99" ] && echo "TROUVE: $h"; done < hashes.txt`},
- {k:["phishing","mail","arnaque"],t:"Analyse rapide d'un email suspect",script:`# Vérifier l'authenticité d'un domaine
+ {k:["jwt","token"],t:"Décoder un JWT",script:`#!/bin/bash
+# 3 segments séparés par des points : header.payload.signature
+echo "eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ1c2VyIn0" | base64 -d 2>/dev/null ; echo
+# signature = ce qui empêche la falsification (HMAC ou RSA)`},
+ {k:["phishing","mail","arnaque"],t:"Analyse rapide d'un email suspect",script:`#!/bin/bash
 dig MX domaine-suspect.com +short
 whois domaine-suspect.com | grep -i registrant
 # Signaler en France : signal-spam.fr ou signal.conso.gouv.fr`},
@@ -529,21 +637,31 @@ whois domaine-suspect.com | grep -i registrant
 ## 4. Remédiation (concrète, par faille)
 ## 5. Annexe (logs, captures, preuves horodatées)`},
 ];
-const FALLBACK=[
- "Je suis JARVIS, l'assistant local de K1NGSEC : je fonctionne hors-ligne, dans ton navigateur. Demande-moi : un script nmap, décoder du Base64, générer un mot de passe, analyser des logs, identifier un hash, analyser un mail suspect, ou un modèle de rapport de pentest.",
- "Rappel du manifeste : on ne touche qu'aux machines autorisées. Dis-moi sur quoi tu bosses (web, réseau, logs, crypto) et je te sors l'outil ou le script éthique correspondant."
+const KB=[
+ {k:["xss"],t:"**XSS (Cross-Site Scripting)** : injecter du JavaScript exécuté par le navigateur des autres utilisateurs. 3 familles : réfléchi (dans l'URL), stocké (en base, ex : commentaire), DOM (côté JS). Défense : échapper le HTML + CSP. Essaie la Machine Web-01 et le challenge Le Miroir."},
+ {k:["sqli","injection sql"],t:"**Injection SQL** : ta saisie est collée dans une requête SQL mal construite. Payload de base : ' OR '1'='1. Défense : requêtes préparées. La machine Web-01 montre des logs d'extraction UNION SELECT."},
+ {k:["csrf"],t:"**CSRF** : faire agir un utilisateur authentifié sans qu'il le sache (formulaire invisible vers une action sensible). Défense : token anti-CSRF + SameSite sur les cookies."},
+ {k:["vpn","proxy","anonyme"],t:"**Anonymat** : VPN (chiffre ton trafic vers un point de sortie), Tor (routage en oignon, lent mais anonyme), proxies (peu fiables). Rappel : l'anonymat ne légalise rien."},
+ {k:["wifi","wpa"],t:"**Wi-Fi WPA2** : on capture le handshake (4-way) puis on attaque la phrase secrète hors ligne (aircrack-ng + dictionnaire). Uniquement sur TON réseau ou avec accord écrit."},
+ {k:["privesc","privilege"],t:"**Élévation de privilèges** : SUID mal réglés, sudo -l permissif, cron jobs modifiables (Linux), services mal configurés (Windows). Commande de repérage : find / -perm -4000 2>/dev/null"},
+ {k:["cve"],t:"**CVE** : identifiant mondial d'une faille publiée (CVE-année-numéro). Exemple culte : CVE-2021-44228 (Log4Shell). La base est le NVD (nvd.nist.gov)."},
+ {k:["burp"],t:"**Burp Suite** : proxy d'interception. Tu branches ton navigateur dessus, tu modifies les requêtes en vol (paramètres, cookies, en-têtes). L'outil n°1 du web."},
 ];
 function renderJarvis(){
-  document.getElementById("p-jarvis").innerHTML=`<h1>🤖 JARVIS — assistant éthique</h1>
-  <p class="sub">Un robot local (il vit dans ton navigateur, aucune donnée ne part ailleurs) qui explique et génère des scripts d'entraînement éthiques.</p>
+  document.getElementById("p-jarvis").innerHTML=`<h1>🤖 JARVIS — ton second</h1>
+  <p class="sub">Assistant local : il vit dans ton navigateur, aucune donnée ne sort. Il explique les notions ET génère des scripts d'entraînement éthiques.</p>
   <div class="card">
     <div class="chat" id="chat"></div>
     <div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap">
-      <input type="text" id="jarvis-in" placeholder="Demande : un script nmap, décoder du base64, des logs…">
+      <input type="text" id="jarvis-in" placeholder="Explique-moi le XSS · un script nmap · générer un mot de passe…">
       <button class="btn" id="jarvis-go">Envoyer</button>
     </div>
     <div style="margin-top:.5rem;display:flex;gap:.4rem;flex-wrap:wrap">
-      ${SKILLS.map((s,i)=>`<button class="copy" data-quick="${i}">${s.t.split(" (")[0]}</button>`).join("")}
+      <button class="copy" data-quick="ex:XSS">Explique le XSS</button>
+      <button class="copy" data-quick="ex:SQLi">Explique le SQLi</button>
+      <button class="copy" data-quick="sc:nmap">Script nmap</button>
+      <button class="copy" data-quick="sc:mot de passe">Script mot de passe</button>
+      <button class="copy" data-quick="sc:rapport">Modèle de rapport</button>
     </div>
   </div>`;
   const chat=document.getElementById("chat");
@@ -551,31 +669,37 @@ function renderJarvis(){
     const d=document.createElement("div");d.className="msg "+who;
     d.innerHTML=code?`${txt}<pre class="code mono">${code.replace(/</g,"&lt;")}</pre><button class="copy" data-copied>📋 Copier le script</button>`:txt;
     chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
-    return d;
   };
   const answer=q=>{
     const l=q.toLowerCase();
-    for(const s of SKILLS){
-      if(s.k.some(k=>l.includes(k))){
-        push("🤖 <b>"+s.t+"</b> — voici un squelette éthique. Adapte la cible, et seulement une cible autorisée :","bot",s.script);
-        return;
+    if(/^ex:/i.test(q)){q=q.slice(3);}
+    if(/^sc:/i.test(q)){q=q.slice(3);}
+    for(const kb of KB){
+      if(kb.k.some(k=>l.includes(k))){
+        push("🤖 "+kb.t.replace(/\*\*/g,"<b>"),"bot");return;
       }
     }
-    push("🤖 "+FALLBACK[Math.floor(Math.random()*FALLBACK.length)],"bot");
+    for(const s of SKILLS){
+      if(s.k.some(k=>l.includes(k))){
+        push("🤖 <b>"+s.t+"</b> — squelette éthique. Adapte la cible : une seule, et autorisée.","bot",s.script);return;
+      }
+    }
+    push("🤖 Je gère : explications (XSS, SQLi, CSRF, VPN, Wi-Fi, privesc, CVE, Burp…) et scripts (nmap, Base64, mot de passe, logs, hash, JWT, phishing, rapport). Que choisis-tu, commandant ?","bot");
   };
   const send=()=>{
     const v=document.getElementById("jarvis-in").value.trim();if(!v)return;
     push("👤 "+v.replace(/</g,"&lt;"),"me");
     document.getElementById("jarvis-in").value="";
-    setTimeout(()=>answer(v),350);
+    setTimeout(()=>answer(v),300);
   };
   document.getElementById("jarvis-go").onclick=send;
   document.getElementById("jarvis-in").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
   document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>{
-    const s=SKILLS[+b.dataset.quick];
-    push("🤖 <b>"+s.t+"</b> :","bot",s.script);
+    const q=b.dataset.quick;
+    push("👤 "+(q.startsWith("ex:")?"Explique-moi "+q.slice(3):"Donne-moi un script : "+q.slice(3)),"me");
+    setTimeout(()=>answer(q),300);
   });
-  push("🤖 Salut, commandant. JARVIS en ligne. Je génère des scripts éthiques : essaie « un script nmap » ou « générer un mot de passe ».","bot");
+  push("🤖 Salut, commandant. JARVIS en ligne, 100% local. Essaie : « Explique le XSS », « un script nmap », ou clique les boutons rapides.","bot");
   chat.addEventListener("click",e=>{
     const c=e.target.closest("[data-copied]");if(!c)return;
     const code=c.parentElement.querySelector("pre").innerText;
@@ -635,7 +759,7 @@ const DICO=[
  ["RAT","Remote Access Trojan : porte dérobée de contrôle à distance complet."],
  ["Brute force","Test systématique de toutes les combinaisons de mot de passe."],
  ["Dictionnaire (attaque)","Test des mots de passe courants et des fuites connues."],
- ["Credential stuffing","Rejouer des identifiants volés sur d'autres sites (réutilisation des mots de passe)."],
+ ["Credential stuffing","Rejouer des identifiants volés sur d'autres sites."],
  ["Hash","Empreinte à sens unique (MD5, SHA-256, bcrypt). On compare, on ne déchiffre pas."],
  ["Salt","Valeur aléatoire ajoutée avant hachage, pour tuer les tables précalculées."],
  ["Rainbow table","Table précalculée de hash pour retrouver des mots de passe."],
@@ -682,25 +806,57 @@ function renderDico(){
   document.getElementById("dico-q").addEventListener("input",e=>draw(e.target.value));
 }
 
+/* ================= BADGES ================= */
+const BADGES=[
+ {ic:"🥇",t:"Premier sang",c:()=>flagCount()>=1},
+ {ic:"🏴",t:"Pilleur",c:()=>flagCount()>=5},
+ {ic:"👑",t:"Grand-pilleur",c:()=>flagCount()>=12},
+ {ic:"🧠",t:"Érudit",c:()=>Object.keys(S.lessons).length>=5},
+ {ic:"🎓",t:"Diplômé K1NGSEC",c:()=>Object.keys(S.lessons).length>=15},
+ {ic:"🏆",t:"Champion d'Arène",c:()=>S.arene>=200},
+ {ic:"🎯",t:"Œil de lynx",c:()=>S.quizBest>=8},
+ {ic:"⭐",t:"100 XP",c:()=>S.xp>=100},
+];
+function flagCount(){return Object.keys(S.flags).length;}
+function renderBadges(){
+  document.getElementById("badges").innerHTML=BADGES.map(b=>{
+    const on=b.c();
+    return `<div class="bdg ${on?"on":""}"><span class="ic">${b.ic}</span><span><b>${b.t}</b><br><span class="sub" style="font-size:.75rem">${on?"Débloqué":"Verrouillé"}</span></span></div>`;
+  }).join("");
+}
+
 /* ================= RENDU ================= */
+const TYPING=["Ici, on ne hack pas : on apprend à hacker. Légalement.","6 machines, 6 challenges, 15 cours, 1 assistant. La couronne se gagne.","Le roi ne force jamais une porte sans le parchemin signé."];
+function typeLoop(){
+  const el=document.getElementById("typeline");
+  let ti=0,ci=0,del=false;
+  setInterval(()=>{
+    const t=TYPING[ti];
+    el.textContent="> "+t.slice(0,ci)+(ci<t.length?"▌":"");
+    if(!del){ci++;if(ci>t.length+14)del=true;}
+    else{ci--;if(ci<=0){del=false;ti=(ti+1)%TYPING.length;}}
+  },45);
+}
 function render(p){
   if(p==="parcours")renderParcours();
-  if(p==="terminal")renderTerminal();
+  if(p==="machines")renderMachines();
+  if(p==="micro")renderMicro();
   if(p==="arene")renderArene();
   if(p==="jarvis")renderJarvis();
   if(p==="quiz")renderQuiz();
   if(p==="dico")renderDico();
-  refreshStats();
+  renderBadges();refreshStats();
 }
 function refreshStats(){
-  document.getElementById("s-labs").textContent=Object.keys(S.labs).length+"/"+LABS.length;
+  document.getElementById("s-flags").textContent=flagCount()+"/12";
   document.getElementById("s-lessons").textContent=Object.keys(S.lessons).length+"/15";
   document.getElementById("s-arene").textContent=S.arene?S.arene+" pts":"—";
+  document.getElementById("s-quiz").textContent=S.quizBest===null?"—":S.quizBest+"/10";
   document.getElementById("s-lvl").textContent=rank()[1];
   const btn=document.getElementById("reset");
   if(btn&&!btn.dataset.b){btn.dataset.b=1;btn.onclick=()=>{if(confirm("Effacer toute ta progression ?")){localStorage.removeItem(SKEY);location.reload();}};}
 }
-refreshXP();refreshStats();
+refreshXP();refreshStats();renderBadges();typeLoop();
 </script>
 </body>
 </html>
